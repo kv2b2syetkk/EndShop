@@ -338,10 +338,15 @@ input {
 
 .modal-content {
     position: relative;
-    width: 430px;
+    width: 650px;
     max-width: 100%;
     padding: 30px;
-    text-align: center;
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 28px;
+    align-items: center;
+    text-align: left;
     background: rgba(30, 15, 43, 0.98);
     border: 2px solid #a855f7;
     border-radius: 14px;
@@ -364,35 +369,62 @@ input {
 }
 
 .modal-content img {
-    width: 150px;
-    height: 150px;
+    grid-column: 1;
+    grid-row: 1 / 4;
+    width: 190px;
+    height: 190px;
     object-fit: contain;
-    margin: 15px auto;
+    margin: 0;
+    padding: 12px;
+    background: rgba(15, 5, 25, 0.45);
+    border: 1px solid #75419a;
+    border-radius: 10px;
 }
 
 .modal-content h2 {
+    grid-column: 2;
+    grid-row: 1;
     font-size: 18px;
     line-height: 1.6;
+    margin: 15px 25px 8px 0;
 }
 
 .modal-number {
+    grid-column: 2;
+    grid-row: 2;
     color: #c99be8;
     font-size: 11px;
+    margin-bottom: 12px;
 }
 
 .details {
-    margin-top: 25px;
-    padding: 15px;
+    grid-column: 2;
+    grid-row: 3;
+    width: 100%;
+    margin-top: 5px;
+    padding: 12px 15px;
     background: rgba(15, 5, 25, 0.65);
+    border: 1px solid #75419a;
     border-radius: 9px;
     text-align: left;
 }
 
 .details p {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
     color: white;
     font-size: 10px;
-    line-height: 2;
+    line-height: 1.8;
     margin: 10px 0;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.details p:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
 .details span {
@@ -449,7 +481,43 @@ input {
         aspect-ratio: 1 / 1;
     }
 
+    .modal {
+        padding: 12px;
+    }
+
     .modal-content {
-        padding: 22px;
+        width: 100%;
+        max-width: 380px;
+        padding: 25px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .modal-content img {
+        width: 125px;
+        height: 125px;
+        align-self: center;
+        margin: 10px auto;
+    }
+
+    .modal-content h2 {
+        margin: 5px 20px 0;
+        font-size: 15px;
+    }
+
+    .modal-number {
+        margin: 0 0 8px;
+    }
+
+    .details {
+        margin-top: 5px;
+        padding: 10px 12px;
+    }
+
+    .details p {
+        font-size: 9px;
     }
 }
