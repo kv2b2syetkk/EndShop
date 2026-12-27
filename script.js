@@ -1,5 +1,6 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
+
     const products = [
         { id: "001", name: "Gold Block", image: "gold-block.webp", price: "5$", purchased: 0, giftedBy: "EndShop" },
         { id: "002", name: "TNT Block", image: "tnt-block.webp", price: "5$", purchased: 0, giftedBy: "EndShop" },
@@ -21,6 +22,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const categoryTitle = document.getElementById("categoryTitle");
     const searchInput = document.getElementById("searchInput");
     const searchLabel = document.getElementById("searchLabel");
+
+    // WEJŚCIE DO SKLEPU
+
+    enterButton.addEventListener("click", function () {
+        welcome.hidden = true;
+        shop.hidden = false;
+        renderProducts();
+        window.scrollTo(0, 0);
+    });
+
+    // WYŚWIETLANIE PRODUKTÓW
 
     function renderProducts() {
         const query = searchInput.value.trim().toLowerCase();
@@ -50,9 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
             card.className = "product-card";
 
             card.innerHTML = `
-                <img class="product-image"
-                     src="${product.image}"
-                     alt="${product.name}">
+                <img class="product-image" src="${product.image}" alt="${product.name}">
                 <div class="product-info">
                     <span class="product-number">#${product.id}</span>
                     <h3>${product.name}</h3>
@@ -66,10 +76,36 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             `;
 
-            card.addEventListener("click", () => openDetails(product));
+            card.addEventListener("click", function () {
+                openDetails(product);
+            });
+
             productList.appendChild(card);
         });
     }
+
+    // KATEGORIE
+
+    document.querySelectorAll(".category-card").forEach(button => {
+        button.addEventListener("click", function () {
+            document.querySelectorAll(".category-card").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            currentCategory = button.dataset.category;
+            categoryTitle.textContent = button.textContent.trim();
+            searchLabel.textContent = "Szukaj w: " + currentCategory;
+            searchInput.value = "";
+
+            renderProducts();
+        });
+    });
+
+    searchInput.addEventListener("input", renderProducts);
+
+    // SZCZEGÓŁY PRODUKTU
 
     function openDetails(product) {
         let modal = document.getElementById("productModal");
@@ -77,9 +113,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!modal) {
             modal = document.createElement("div");
             modal.id = "productModal";
+
             modal.innerHTML = `
                 <div class="modal-content">
-                    <button id="closeModal" type="button">✕</button>
+                    <button id="closeModal">✕</button>
                     <img id="modalImage" alt="">
                     <h2 id="modalName"></h2>
                     <p id="modalNumber"></p>
@@ -90,39 +127,48 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 </div>
             `;
+
             modal.style.cssText = `
-                position:fixed; inset:0; z-index:1000;
-                display:flex; align-items:center; justify-content:center;
-                padding:20px; background:rgba(0,0,0,.85);
+                position: fixed;
+                inset: 0;
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                background: rgba(0,0,0,0.85);
             `;
+
             document.body.appendChild(modal);
 
             const content = modal.querySelector(".modal-content");
+
             content.style.cssText = `
-                position:relative; width:420px; max-width:100%;
-                padding:30px; text-align:center;
-                background:#211333; border:2px solid #a855f7;
-                border-radius:12px; color:white;
+                position: relative;
+                width: 420px;
+                max-width: 100%;
+                padding: 30px;
+                text-align: center;
+                background: #211333;
+                border: 2px solid #a855f7;
+                border-radius: 12px;
+                color: white;
             `;
 
             modal.querySelector("#closeModal").style.cssText = `
-                position:absolute; top:10px; right:12px;
-                background:none; border:none; color:white;
-                font-size:25px; cursor:pointer;
+                position: absolute;
+                top: 10px;
+                right: 12px;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 25px;
+                cursor: pointer;
             `;
 
-            modal.querySelector("#modalImage").style.cssText =
-                "width:140px;height:140px;object-fit:contain;margin:15px auto;";
-
-            modal.querySelector(".details").style.cssText =
-                "text-align:left;line-height:2;margin-top:20px;";
-
-            modal.querySelectorAll(".details span").forEach(span => {
-                span.style.color = "#d8a4ff";
-            });
-
             modal.querySelector("#closeModal").addEventListener("click", closeDetails);
-            modal.addEventListener("click", event => {
+
+            modal.addEventListener("click", function (event) {
                 if (event.target === modal) closeDetails();
             });
         }
@@ -130,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.querySelector("#modalImage").src = product.image;
         modal.querySelector("#modalImage").alt = product.name;
         modal.querySelector("#modalName").textContent = product.name;
-        modal.querySelector("#modalNumber").textContent = `Numer: ${product.id}`;
+        modal.querySelector("#modalNumber").textContent = "Numer: " + product.id;
         modal.querySelector("#modalPrice").textContent = product.price;
         modal.querySelector("#modalPurchased").textContent = product.purchased;
         modal.querySelector("#modalGifted").textContent = product.giftedBy;
@@ -140,36 +186,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function closeDetails() {
         const modal = document.getElementById("productModal");
-        if (modal) modal.style.display = "none";
+
+        if (modal) {
+            modal.style.display = "none";
+        }
     }
 
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") closeDetails();
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeDetails();
+        }
     });
-
-    enterButton.addEventListener("click", () => {
-        welcome.hidden = true;
-        shop.hidden = false;
-        renderProducts();
-    });
-
-    document.querySelectorAll(".category-card").forEach(button => {
-        button.addEventListener("click", () => {
-            document.querySelectorAll(".category-card").forEach(item => {
-                item.classList.remove("active");
-            });
-
-            button.classList.add("active");
-            currentCategory = button.dataset.category;
-            categoryTitle.textContent = button.textContent.trim();
-            searchLabel.textContent = `Szukaj w: ${button.dataset.category}`;
-            searchInput.value = "";
-
-            renderProducts();
-        });
-    });
-
-    searchInput.addEventListener("input", renderProducts);
 
     renderProducts();
+
 });
