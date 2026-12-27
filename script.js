@@ -7,7 +7,7 @@ const products = [
         image: "gold-block.webp",
         price: "5$",
         purchased: 0,
-        giftedBy: "Brak",
+        giftedBy: "-",
         category: "Glowki"
     },
     {
@@ -16,7 +16,7 @@ const products = [
         image: "tnt-block.webp",
         price: "5$",
         purchased: 0,
-        giftedBy: "Brak",
+        giftedBy: "-",
         category: "Glowki"
     },
     {
@@ -25,7 +25,7 @@ const products = [
         image: "grass-block.webp",
         price: "5$",
         purchased: 0,
-        giftedBy: "Brak",
+        giftedBy: "-",
         category: "Glowki"
     },
     {
@@ -34,7 +34,7 @@ const products = [
         image: "melon-full-block.webp",
         price: "5$",
         purchased: 0,
-        giftedBy: "Brak",
+        giftedBy: "-",
         category: "Glowki"
     },
     {
@@ -43,7 +43,7 @@ const products = [
         image: "oak-log.webp",
         price: "5$",
         purchased: 0,
-        giftedBy: "Brak",
+        giftedBy: "-",
         category: "Glowki"
     },
     {
@@ -52,7 +52,7 @@ const products = [
         image: "pumpkin.webp",
         price: "5$",
         purchased: 0,
-        giftedBy: "Brak",
+        giftedBy: "-",
         category: "Glowki"
     },
     {
@@ -61,7 +61,7 @@ const products = [
         image: "furnace.webp",
         price: "5$",
         purchased: 0,
-        giftedBy: "Brak",
+        giftedBy: "-",
         category: "Glowki"
     },
     {
@@ -70,7 +70,7 @@ const products = [
         image: "crafting-table.webp",
         price: "5$",
         purchased: 0,
-        giftedBy: "Brak",
+        giftedBy: "-",
         category: "Glowki"
     },
     {
@@ -79,7 +79,7 @@ const products = [
         image: "normal-small-chest.webp",
         price: "5$",
         purchased: 0,
-        giftedBy: "Brak",
+        giftedBy: "-",
         category: "Glowki"
     },
 
