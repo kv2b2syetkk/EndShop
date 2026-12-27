@@ -4,62 +4,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>ENDShop | AxelCraft.pl</title>
-
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- GÓRNY PASEK -->
   <header class="topbar">
-    <a class="logo">ENDShop</a>
+    <a class="logo">ENDShop<span>.</span></a>
     <span class="server">AxelCraft.pl</span>
   </header>
 
   <!-- STRONA POWITALNA -->
   <section class="hero" id="welcome">
-
     <div class="welcome">
-
-      <p class="eyebrow">
-        ŚWIAT GŁÓWEK CZEKA NA CIEBIE
-      </p>
-
-      <h1>
-        WITAJ W<br>
-        <span>ENDSHOP!</span>
-      </h1>
-
+      <p class="eyebrow">AXELCRAFT.PL PRESENTS</p>
+      <h1>WITAJ W<br><span>ENDSHOP!</span></h1>
       <p class="description">
         Odkrywaj wyjątkowe przedmioty i udekoruj swój świat
         na serwerze AxelCraft.pl!
       </p>
-
-      <button id="enterButton">
-        WEJDŹ DO SKLEPU
-      </button>
-
+      <button id="enterButton">WEJDŹ DO KATALOGU ↗</button>
     </div>
-
   </section>
 
-
-  <!-- SKLEP -->
+  <!-- KATALOG -->
   <section class="shop-layout" id="categories" hidden>
 
-    <!-- BOCZNE MENU -->
     <aside class="sidebar">
-
       <h2>KATEGORIE</h2>
 
-      <button class="category-card heads active"
-        data-category="Glowki">
-        GLOWKI
+      <button class="category-card heads active" data-category="Glowki">
+        <span>GŁÓWKI</span>
       </button>
 
-      <button class="category-card banners"
-        data-category="Bannery">
-        BANNERY
+      <button class="category-card banners" data-category="Bannery">
+        <span>BANNERY</span>
       </button>
+
+      <button class="category-card maps" data-category="Map-Arty">
+        <span>MAP-ARTY</span>
+      </button>
+
+      <button class="category-card packs" data-category="Pakiety">
+        <span>PAKIETY</span>
+      </button>
+
+      <button class="category-card costumes" data-category="Kostiumy">
+        <span>KOSTIUMY</span>
+      </button>
+
+      <button class="category-card figures" data-category="Figurki">
+        <span>FIGURKI</span>
+      </button>
+
+      <button class="category-card furniture" data-category="Meble">
+        <span>MEBLE</span>
+      </button>
+    </aside>
+
+    <main class="shop-content">
+      <div class="content-heading">
+        <div>
+          <p class="eyebrow">ENDSHOP CATALOG</p>
+          <h1 id="categoryTitle">GŁÓWKI</h1>
+          <p class="shop-subtitle">
+            Znajdź idealne przedmioty dla siebie!
+          </p>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <label class="search-label" id="searchLabel" for="searchInput">
+          Szukaj w: Glowki
+        </label>
+
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Wpisz nazwę produktu..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <div class="product-grid" id="productList"></div>
+    </main>
+  </section>
+
+  <!-- OKNO SZCZEGÓŁÓW -->
+  <div class="product-modal" id="productModal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+
+      <button class="modal-close" id="closeModal" aria-label="Zamknij">
+        ✕
+      </button>
+
+      <div class="modal-product">
+        <div class="modal-image-container">
+          <img id="modalImage" src="" alt="">
+        </div>
+
+        <div class="modal-details">
+          <span class="modal-number" id="modalNumber">#001</span>
+          <h2 id="modalName">Gold Block</h2>
+
+          <div class="details-table">
+            <div class="detail-row">
+              <span>Cena:</span>
+              <strong id="modalPrice">5$</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Łączna ilość kupień:</span>
+              <strong id="modalPurchased">0</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Podarowane przez:</span>
+              <strong id="modalGifted">EndShop</strong>
+            </div>
+          </div>
+
+          <p class="modal-footer">ENDSHOP · AXELCRAFT.PL</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
