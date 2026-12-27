@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -9,7 +10,7 @@
 <body>
 
     <header class="topbar">
-        <a href="#" class="logo">ENDShop</a>
+        <a href="#" class="logo">END<span>SHOP</span></a>
         <div class="server">AxelCraft.pl</div>
     </header>
 
@@ -21,7 +22,7 @@
                 <p class="description">
                     Odkrywaj wyjatkowe przedmioty i poznaj nasza kolekcje!
                 </p>
-                <button id="enterButton">WEJDZ DO SKLEPU</button>
+                <button id="enterButton" type="button">WEJDZ DO SKLEPU</button>
             </div>
         </section>
 
@@ -29,40 +30,23 @@
             <aside class="sidebar">
                 <h2>KATEGORIE</h2>
 
-                <button class="category-card heads active" data-category="Glowki">
-                    GLOWKI
-                </button>
-
-                <button class="category-card banners" data-category="Bannery">
-                    BANNERY
-                </button>
-
-                <button class="category-card maps" data-category="Map-Arty">
-                    MAP-ARTY
-                </button>
-
-                <button class="category-card packs" data-category="Pakiety">
-                    PAKIETY
-                </button>
-
-                <button class="category-card costumes" data-category="Kostiumy">
-                    KOSTIUMY
-                </button>
-
-                <button class="category-card figures" data-category="Figurki">
-                    FIGURKI
-                </button>
-
-                <button class="category-card furniture" data-category="Meble">
-                    MEBLE
-                </button>
+                <button class="category-card heads active" data-category="Glowki" type="button">GLOWKI</button>
+                <button class="category-card banners" data-category="Bannery" type="button">BANNERY</button>
+                <button class="category-card maps" data-category="Map-Arty" type="button">MAP-ARTY</button>
+                <button class="category-card packs" data-category="Pakiety" type="button">PAKIETY</button>
+                <button class="category-card costumes" data-category="Kostiumy" type="button">KOSTIUMY</button>
+                <button class="category-card figures" data-category="Figurki" type="button">FIGURKI</button>
+                <button class="category-card furniture" data-category="Meble" type="button">MEBLE</button>
             </aside>
 
             <section class="shop-content">
-                <h1 id="categoryTitle">Glowki</h1>
-                <p class="shop-subtitle">
-                    Przegladaj dostepne przedmioty w tej kategorii.
-                </p>
+                <div class="section-heading">
+                    <p class="eyebrow">KATALOG AXELCRAFT</p>
+                    <h1 id="categoryTitle">Glowki</h1>
+                    <p class="shop-subtitle">
+                        Przegladaj dostepne przedmioty w tej kategorii.
+                    </p>
+                </div>
 
                 <div class="search-container">
                     <label class="search-label" id="searchLabel" for="searchInput">
@@ -84,14 +68,9 @@
         </section>
     </main>
 
-    <!-- PRODUCT DETAILS MODAL -->
-
     <div class="modal" id="productModal" hidden>
-        <div class="modal-content">
-
-            <button class="close-modal" id="closeModal" aria-label="Zamknij">
-                &times;
-            </button>
+        <div class="modal-content" role="dialog" aria-modal="true">
+            <button class="close-modal" id="closeModal" type="button" aria-label="Zamknij">&times;</button>
 
             <div class="modal-image-area">
                 <img id="modalImage" src="" alt="Zdjecie produktu">
@@ -106,21 +85,22 @@
                         <span>Cena:</span>
                         <strong id="modalPrice">5$</strong>
                     </div>
-
                     <div class="detail-row">
                         <span>Laczna ilosc kupien:</span>
                         <strong id="modalPurchased">0</strong>
                     </div>
-
                     <div class="detail-row">
                         <span>Podarowane przez:</span>
-                        <strong id="modalGifted">EndShop</strong>
+                        <strong id="modalGifted">Brak</strong>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
+
+    <footer>
+        ENDSHOP <span>•</span> AxelCraft.pl
+    </footer>
 
     <script src="script.js"></script>
 </body>
