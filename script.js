@@ -11,7 +11,6 @@ const productList = document.getElementById("productList");
 
 let selectedCategory = "Glowki";
 
-// BAZA KATALOGU
 const products = [
   {
     id: "001",
@@ -36,86 +35,128 @@ const products = [
     price: 5,
     purchased: 0,
     image: "grass-block.webp"
+  },
+  {
+    id: "004",
+    name: "Melon Full Block",
+    category: "Glowki",
+    price: 5,
+    purchased: 0,
+    image: "melon-full-block.webp"
+  },
+  {
+    id: "005",
+    name: "Oak Log",
+    category: "Glowki",
+    price: 5,
+    purchased: 0,
+    image: "oak-log.webp"
+  },
+  {
+    id: "006",
+    name: "Pumpkin",
+    category: "Glowki",
+    price: 5,
+    purchased: 0,
+    image: "pumpkin.webp"
+  },
+  {
+    id: "007",
+    name: "Furnace",
+    category: "Glowki",
+    price: 5,
+    purchased: 0,
+    image: "furnace.webp"
+  },
+  {
+    id: "008",
+    name: "Crafting Table",
+    category: "Glowki",
+    price: 5,
+    purchased: 0,
+    image: "crafting-table.webp"
+  },
+  {
+    id: "009",
+    name: "Normal Small Chest",
+    category: "Glowki",
+    price: 5,
+    purchased: 0,
+    image: "normal-small-chest.webp"
   }
 ];
 
-// WYŚWIETLANIE PRODUKTÓW
 function renderProducts() {
-  const search = searchInput.value.toLowerCase();
+  const searchValue = searchInput.value.toLowerCase().trim();
 
-  const filtered = products.filter(product =>
-    product.category === selectedCategory &&
-    (
-      product.name.toLowerCase().includes(search) ||
-      product.id.includes(search)
-    )
-  );
+  const filteredProducts = products.filter(product => {
+    const matchesCategory = product.category === selectedCategory;
 
-  if (filtered.length === 0) {
+    const matchesSearch =
+      product.name.toLowerCase().includes(searchValue) ||
+      product.id.includes(searchValue);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  if (filteredProducts.length === 0) {
     productList.innerHTML = `
       <div class="empty-products">
-        <h3>BRAK PRODUKTÓW</h3>
-        <p>Nie znaleziono produktów.</p>
+        <span>🔍</span>
+        <h3>NIE ZNALEZIONO PRODUKTÓW</h3>
+        <p>Spróbuj wpisać inną nazwę lub numer.</p>
       </div>
     `;
     return;
   }
 
-  productList.innerHTML = filtered.map(product => `
-    <article class="product-card">
+  productList.innerHTML = filteredProducts.map(product => `
+    <div class="product-card">
       <img
+        class="product-image"
         src="${product.image}"
         alt="${product.name}"
-        class="product-image"
+        onerror="this.style.display='none'"
       >
 
       <div class="product-info">
-        <p class="product-number">PRODUKT #${product.id}</p>
+        <span class="product-number">#${product.id}</span>
         <h3>${product.name}</h3>
         <p class="product-purchased">
-          Kupiona przez: ${product.purchased}
+          Kupione: ${product.purchased}
         </p>
 
         <div class="product-bottom">
           <span class="product-price">${product.price}$</span>
         </div>
       </div>
-    </article>
+    </div>
   `).join("");
 }
 
-// OTWIERANIE KATALOGU
 enterButton.addEventListener("click", () => {
   welcome.hidden = true;
   categories.hidden = false;
   renderProducts();
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
 });
 
-// ZMIANA KATEGORII
 categoryButtons.forEach(button => {
   button.addEventListener("click", () => {
     selectedCategory = button.dataset.category;
 
-    categoryButtons.forEach(item =>
-      item.classList.remove("active")
+    categoryButtons.forEach(btn =>
+      btn.classList.remove("active")
     );
 
     button.classList.add("active");
 
     categoryTitle.textContent = selectedCategory.toUpperCase();
-    searchLabel.textContent = "Szukaj w: " + selectedCategory;
-    searchInput.placeholder = "Szukaj w: " + selectedCategory;
+    searchLabel.textContent = `Szukaj w: ${selectedCategory}`;
+    searchInput.placeholder = `Szukaj w: ${selectedCategory}...`;
 
     searchInput.value = "";
     renderProducts();
   });
 });
 
-// WYSZUKIWARKA
 searchInput.addEventListener("input", renderProducts);
-
