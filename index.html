@@ -1,152 +1,118 @@
 
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>ENDShop | AxelCraft.pl</title>
-
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENDShop | AxelCraft.pl</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- GÓRNY PASEK -->
-  <header class="topbar">
-    <a class="logo">ENDShop</a>
-    <span class="server">AxelCraft.pl</span>
-  </header>
+    <header class="topbar">
+        <a class="logo">ENDShop</a>
+        <span class="server">AxelCraft.pl</span>
+    </header>
 
-  <!-- STRONA POWITALNA -->
-  <section class="hero" id="welcome">
+    <section class="hero" id="welcome">
+        <div class="welcome">
+            <p class="eyebrow">THE WORLD OF HEADS IS WAITING</p>
 
-    <div class="welcome">
+            <h1>
+                WELCOME TO<br>
+                <span>ENDSHOP!</span>
+            </h1>
 
-      <p class="eyebrow">
-        ŚWIAT GŁÓWEK CZEKA NA CIEBIE
-      </p>
+            <p class="description">
+                Discover unique items and decorate your world
+                on AxelCraft.pl!
+            </p>
 
-      <h1>
-        WITAJ W<br>
-        <span>ENDSHOP!</span>
-      </h1>
+            <button id="enterButton" type="button">
+                ENTER THE SHOP
+            </button>
+        </div>
+    </section>
 
-      <p class="description">
-        Odkrywaj wyjątkowe przedmioty i udekoruj swój świat
-        na serwerze AxelCraft.pl!
-      </p>
+    <section class="shop-layout" id="categories" hidden>
 
-      <button id="enterButton">
-        WEJDŹ DO SKLEPU
-      </button>
+        <aside class="sidebar">
+            <h2>CATEGORIES</h2>
 
+            <button class="category-card heads active" data-category="Glowki">
+                HEADS
+            </button>
+
+            <button class="category-card banners" data-category="Bannery">
+                BANNERS
+            </button>
+
+            <button class="category-card maps" data-category="Map-Arty">
+                MAP-ARTS
+            </button>
+
+            <button class="category-card packs" data-category="Pakiety">
+                PACKAGES
+            </button>
+
+            <button class="category-card costumes" data-category="Kostiumy">
+                COSTUMES
+            </button>
+
+            <button class="category-card figures" data-category="Figurki">
+                FIGURES
+            </button>
+
+            <button class="category-card furniture" data-category="Meble">
+                FURNITURE
+            </button>
+        </aside>
+
+        <main class="shop-content">
+            <h1 id="categoryTitle">HEADS</h1>
+
+            <p class="shop-subtitle">
+                Find the perfect items for your world!
+            </p>
+
+            <div class="search-container">
+                <label class="search-label" id="searchLabel" for="searchInput">
+                    Search in: Glowki
+                </label>
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Enter item name or number..."
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+
+            <div class="product-grid" id="productList"></div>
+        </main>
+    </section>
+
+    <div class="modal" id="productModal" hidden>
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal" type="button">X</button>
+
+            <img id="modalImage" src="" alt="">
+
+            <h2 id="modalName"></h2>
+            <p class="modal-number" id="modalNumber"></p>
+
+            <div class="details">
+                <p>Price: <span id="modalPrice"></span></p>
+                <p>Total purchases: <span id="modalPurchased"></span></p>
+                <p>Gifted by: <span id="modalGifted"></span></p>
+            </div>
+        </div>
     </div>
 
-  </section>
-
-
-  <!-- SKLEP -->
-  <section class="shop-layout" id="categories" hidden>
-
-    <!-- BOCZNE MENU -->
-    <aside class="sidebar">
-
-      <h2>KATEGORIE</h2>
-
-      <button class="category-card heads active"
-        data-category="Glowki">
-        GLOWKI
-      </button>
-
-      <button class="category-card banners"
-        data-category="Bannery">
-        BANNERY
-      </button>
-
-      <button class="category-card maps"
-        data-category="Map-Arty">
-        MAP-ARTY
-      </button>
-
-      <button class="category-card packs"
-        data-category="Pakiety">
-        PAKIETY
-      </button>
-
-      <button class="category-card costumes"
-        data-category="Kostiumy">
-        KOSTIUMY
-      </button>
-
-      <button class="category-card figures"
-        data-category="Figurki">
-        FIGURKI
-      </button>
-
-      <button class="category-card furniture"
-        data-category="Meble">
-        MEBLE
-      </button>
-
-    </aside>
-
-
-    <!-- GŁÓWNA ZAWARTOŚĆ -->
-    <main class="shop-content">
-
-      <h1 id="categoryTitle">
-        GLOWKI
-      </h1>
-
-      <p class="shop-subtitle">
-        Znajdź idealne przedmioty dla siebie!
-      </p>
-
-      <!-- WYSZUKIWARKA -->
-      <div class="search-container">
-
-        <span class="search-label" id="searchLabel">
-          Szukaj w: Glowki
-        </span>
-
-        <div class="search-box">
-
-          <span class="search-icon">⌕</span>
-
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Wpisz nazwę produktu..."
-            autocomplete="off"
-          >
-
-        </div>
-
-      </div>
-
-
-      <!-- PRODUKTY -->
-      <div class="product-grid" id="productList">
-
-        <div class="empty-products">
-          <span>🛒</span>
-
-          <h3>SKLEP JEST PUSTY</h3>
-
-          <p>
-            Wkrótce pojawią się tutaj produkty!
-          </p>
-        </div>
-
-      </div>
-
-    </main>
-
-  </section>
-
-
-  <script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
