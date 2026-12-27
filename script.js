@@ -66,7 +66,7 @@ function renderProducts() {
         <div class="product-bottom">
           <span class="product-price">${product.price}$</span>
           <button class="buy-button" disabled>
-            WKRÓTCE
+            #001
           </button>
         </div>
       </div>
