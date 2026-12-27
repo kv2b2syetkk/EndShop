@@ -9,10 +9,76 @@ const searchLabel = document.getElementById("searchLabel");
 const searchInput = document.getElementById("searchInput");
 const productList = document.getElementById("productList");
 
+let selectedCategory = "Glowki";
+
+// BAZA PRODUKTÓW
+const products = [
+  {
+    id: "001",
+    name: "Gold Block",
+    category: "Glowki",
+    price: 5,
+    purchased: 0,
+    image: "gold-block.webp"
+  }
+];
+
+// WYŚWIETLANIE PRODUKTÓW
+function renderProducts() {
+  const search = searchInput.value.toLowerCase();
+
+  const filteredProducts = products.filter(product =>
+    product.category === selectedCategory &&
+    (
+      product.name.toLowerCase().includes(search) ||
+      product.id.includes(search)
+    )
+  );
+
+  if (filteredProducts.length === 0) {
+    productList.innerHTML = `
+      <div class="empty-products">
+        <span>🛒</span>
+        <h3>BRAK PRODUKTÓW</h3>
+        <p>Nie znaleziono produktów w tej kategorii.</p>
+      </div>
+    `;
+    return;
+  }
+
+  productList.innerHTML = filteredProducts.map(product => `
+    <article class="product-card">
+      <img
+        src="${product.image}"
+        alt="${product.name}"
+        class="product-image"
+      >
+
+      <div class="product-info">
+        <p class="product-number">PRODUKT #${product.id}</p>
+
+        <h3>${product.name}</h3>
+
+        <p class="product-purchased">
+          Kupiona przez: ${product.purchased}
+        </p>
+
+        <div class="product-bottom">
+          <span class="product-price">${product.price}$</span>
+          <button class="buy-button" disabled>
+            WKRÓTCE
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
 // OTWIERANIE SKLEPU
 enterButton.addEventListener("click", () => {
   welcome.hidden = true;
   categories.hidden = false;
+  renderProducts();
 
   window.scrollTo({
     top: 0,
@@ -23,8 +89,7 @@ enterButton.addEventListener("click", () => {
 // ZMIANA KATEGORII
 categoryButtons.forEach(button => {
   button.addEventListener("click", () => {
-
-    const category = button.dataset.category;
+    selectedCategory = button.dataset.category;
 
     categoryButtons.forEach(item => {
       item.classList.remove("active");
@@ -32,18 +97,14 @@ categoryButtons.forEach(button => {
 
     button.classList.add("active");
 
-    categoryTitle.textContent = category.toUpperCase();
-    searchLabel.textContent = "Szukaj w: " + category;
-    searchInput.placeholder = "Szukaj w: " + category;
+    categoryTitle.textContent = selectedCategory.toUpperCase();
+    searchLabel.textContent = "Szukaj w: " + selectedCategory;
+    searchInput.placeholder = "Szukaj w: " + selectedCategory;
 
     searchInput.value = "";
-
-    productList.innerHTML = `
-      <div class="empty-products">
-        <span>🛒</span>
-        <h3>SKLEP JEST PUSTY</h3>
-        <p>Produkty w kategorii ${category} pojawią się wkrótce!</p>
-      </div>
-    `;
+    renderProducts();
   });
 });
+
+// WYSZUKIWARKA
+searchInput.addEventListener("input", renderProducts);
