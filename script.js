@@ -96,7 +96,7 @@ const products = [
        {
         id: "K002",
         name: "Skull Guy",
-        image: "skull-guy.webp",
+        image: "skull-guy2.webp",
         price: "7$",
         purchased: 0,
         giftedBy: "Antek0905",
