@@ -11,7 +11,7 @@ const productList = document.getElementById("productList");
 
 let selectedCategory = "Glowki";
 
-// BAZA PRODUKTÓW
+// BAZA KATALOGU
 const products = [
   {
     id: "001",
@@ -20,6 +20,22 @@ const products = [
     price: 5,
     purchased: 0,
     image: "gold-block.webp"
+  },
+  {
+    id: "002",
+    name: "TNT Block",
+    category: "Glowki",
+    price: 5,
+    purchased: 0,
+    image: "tnt-block.webp"
+  },
+  {
+    id: "003",
+    name: "Grass Block",
+    category: "Glowki",
+    price: 5,
+    purchased: 0,
+    image: "grass-block.webp"
   }
 ];
 
@@ -27,7 +43,7 @@ const products = [
 function renderProducts() {
   const search = searchInput.value.toLowerCase();
 
-  const filteredProducts = products.filter(product =>
+  const filtered = products.filter(product =>
     product.category === selectedCategory &&
     (
       product.name.toLowerCase().includes(search) ||
@@ -35,18 +51,17 @@ function renderProducts() {
     )
   );
 
-  if (filteredProducts.length === 0) {
+  if (filtered.length === 0) {
     productList.innerHTML = `
       <div class="empty-products">
-        <span>🛒</span>
         <h3>BRAK PRODUKTÓW</h3>
-        <p>Nie znaleziono produktów w tej kategorii.</p>
+        <p>Nie znaleziono produktów.</p>
       </div>
     `;
     return;
   }
 
-  productList.innerHTML = filteredProducts.map(product => `
+  productList.innerHTML = filtered.map(product => `
     <article class="product-card">
       <img
         src="${product.image}"
@@ -56,25 +71,20 @@ function renderProducts() {
 
       <div class="product-info">
         <p class="product-number">PRODUKT #${product.id}</p>
-
         <h3>${product.name}</h3>
-
         <p class="product-purchased">
           Kupiona przez: ${product.purchased}
         </p>
 
         <div class="product-bottom">
           <span class="product-price">${product.price}$</span>
-          <button class="buy-button" disabled>
-            #001
-          </button>
         </div>
       </div>
     </article>
   `).join("");
 }
 
-// OTWIERANIE SKLEPU
+// OTWIERANIE KATALOGU
 enterButton.addEventListener("click", () => {
   welcome.hidden = true;
   categories.hidden = false;
@@ -91,9 +101,9 @@ categoryButtons.forEach(button => {
   button.addEventListener("click", () => {
     selectedCategory = button.dataset.category;
 
-    categoryButtons.forEach(item => {
-      item.classList.remove("active");
-    });
+    categoryButtons.forEach(item =>
+      item.classList.remove("active")
+    );
 
     button.classList.add("active");
 
@@ -108,3 +118,4 @@ categoryButtons.forEach(button => {
 
 // WYSZUKIWARKA
 searchInput.addEventListener("input", renderProducts);
+
