@@ -1,120 +1,128 @@
 
-const enterButton = document.getElementById("enterButton");
-const welcome = document.getElementById("welcome");
-const categories = document.getElementById("categories");
+document.addEventListener("DOMContentLoaded", () => {
+    const products = [
+        { id: "001", name: "Gold Block", image: "gold-block.webp", category: "Glowki", price: "5$", purchased: 0, giftedBy: "EndShop" },
+        { id: "002", name: "TNT Block", image: "tnt-block.webp", category: "Glowki", price: "5$", purchased: 0, giftedBy: "EndShop" },
+        { id: "003", name: "Grass Block", image: "grass-block.webp", category: "Glowki", price: "5$", purchased: 0, giftedBy: "EndShop" },
+        { id: "004", name: "Melon Full Block", image: "melon-full-block.webp", category: "Glowki", price: "5$", purchased: 0, giftedBy: "EndShop" },
+        { id: "005", name: "Oak Log", image: "oak-log.webp", category: "Glowki", price: "5$", purchased: 0, giftedBy: "EndShop" },
+        { id: "006", name: "Pumpkin", image: "pumpkin.webp", category: "Glowki", price: "5$", purchased: 0, giftedBy: "EndShop" },
+        { id: "007", name: "Furnace", image: "furnace.webp", category: "Glowki", price: "5$", purchased: 0, giftedBy: "EndShop" },
+        { id: "008", name: "Crafting Table", image: "crafting-table.webp", category: "Glowki", price: "5$", purchased: 0, giftedBy: "EndShop" },
+        { id: "009", name: "Normal Small Chest", image: "normal-small-chest.webp", category: "Glowki", price: "5$", purchased: 0, giftedBy: "EndShop" }
+    ];
 
-const categoryButtons = document.querySelectorAll(".category-card");
-const categoryTitle = document.getElementById("categoryTitle");
-const searchLabel = document.getElementById("searchLabel");
-const searchInput = document.getElementById("searchInput");
-const productList = document.getElementById("productList");
+    let currentCategory = "Glowki";
 
-let selectedCategory = "Glowki";
+    const productList = document.getElementById("productList");
+    const categoryTitle = document.getElementById("categoryTitle");
+    const searchInput = document.getElementById("searchInput");
 
-// BAZA KATALOGU
-const products = [
-  {
-    id: "001",
-    name: "Gold Block",
-    category: "Glowki",
-    price: 5,
-    purchased: 0,
-    image: "gold-block.webp"
-  },
-  {
-    id: "002",
-    name: "TNT Block",
-    category: "Glowki",
-    price: 5,
-    purchased: 0,
-    image: "tnt-block.webp"
-  },
-  {
-    id: "003",
-    name: "Grass Block",
-    category: "Glowki",
-    price: 5,
-    purchased: 0,
-    image: "grass-block.webp"
-  }
-];
+    const modal = document.getElementById("productModal");
+    const closeModal = document.getElementById("closeModal");
 
-// WYŚWIETLANIE PRODUKTÓW
-function renderProducts() {
-  const search = searchInput.value.toLowerCase();
+    const modalImage = document.getElementById("modalImage");
+    const modalName = document.getElementById("modalName");
+    const modalNumber = document.getElementById("modalNumber");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalPurchased = document.getElementById("modalPurchased");
+    const modalGifted = document.getElementById("modalGifted");
 
-  const filtered = products.filter(product =>
-    product.category === selectedCategory &&
-    (
-      product.name.toLowerCase().includes(search) ||
-      product.id.includes(search)
-    )
-  );
+    function renderProducts() {
+        const search = searchInput.value.toLowerCase().trim();
 
-  if (filtered.length === 0) {
-    productList.innerHTML = `
-      <div class="empty-products">
-        <h3>BRAK PRODUKTÓW</h3>
-        <p>Nie znaleziono produktów.</p>
-      </div>
-    `;
-    return;
-  }
+        const filteredProducts = products.filter(product => {
+            const matchesCategory = product.category === currentCategory;
+            const matchesSearch =
+                product.name.toLowerCase().includes(search) ||
+                product.id.includes(search);
 
-  productList.innerHTML = filtered.map(product => `
-    <article class="product-card">
-      <img
-        src="${product.image}"
-        alt="${product.name}"
-        class="product-image"
-      >
+            return matchesCategory && matchesSearch;
+        });
 
-      <div class="product-info">
-        <p class="product-number">PRODUKT #${product.id}</p>
-        <h3>${product.name}</h3>
-        <p class="product-purchased">
-          Kupiona przez: ${product.purchased}
-        </p>
+        productList.innerHTML = "";
 
-        <div class="product-bottom">
-          <span class="product-price">${product.price}$</span>
-        </div>
-      </div>
-    </article>
-  `).join("");
-}
+        if (filteredProducts.length === 0) {
+            productList.innerHTML = `
+                <p class="empty-message">Brak przedmiotów w tej kategorii.</p>
+            `;
+            return;
+        }
 
-// OTWIERANIE KATALOGU
-enterButton.addEventListener("click", () => {
-  welcome.hidden = true;
-  categories.hidden = false;
-  renderProducts();
+        filteredProducts.forEach(product => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.dataset.id = product.id;
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-});
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <p>Numer: ${product.id}</p>
+                <p>Kupienia: ${product.purchased}</p>
+                <p>Cena: ${product.price}</p>
+            `;
 
-// ZMIANA KATEGORII
-categoryButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    selectedCategory = button.dataset.category;
+            productList.appendChild(card);
+        });
+    }
 
-    categoryButtons.forEach(item =>
-      item.classList.remove("active")
-    );
+    document.querySelectorAll(".category").forEach(button => {
+        button.addEventListener("click", () => {
+            document.querySelectorAll(".category").forEach(item => {
+                item.classList.remove("active");
+            });
 
-    button.classList.add("active");
+            button.classList.add("active");
 
-    categoryTitle.textContent = selectedCategory.toUpperCase();
-    searchLabel.textContent = "Szukaj w: " + selectedCategory;
-    searchInput.placeholder = "Szukaj w: " + selectedCategory;
+            currentCategory = button.dataset.category;
 
-    searchInput.value = "";
+            categoryTitle.textContent = button.textContent;
+            searchInput.placeholder = `Szukaj w: ${button.textContent}...`;
+            searchInput.value = "";
+
+            renderProducts();
+        });
+    });
+
+    searchInput.addEventListener("input", renderProducts);
+
+    productList.addEventListener("click", event => {
+        const card = event.target.closest(".product-card");
+
+        if (!card) return;
+
+        const product = products.find(item => item.id === card.dataset.id);
+
+        if (!product) return;
+
+        modalImage.src = product.image;
+        modalImage.alt = product.name;
+        modalName.textContent = product.name;
+        modalNumber.textContent = `Numer: ${product.id}`;
+        modalPrice.textContent = product.price;
+        modalPurchased.textContent = product.purchased;
+        modalGifted.textContent = product.giftedBy;
+
+        modal.classList.add("open");
+    });
+
+    function hideModal() {
+        modal.classList.remove("open");
+    }
+
+    closeModal.addEventListener("click", hideModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            hideModal();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            hideModal();
+        }
+    });
+
     renderProducts();
-  });
 });
-
-// WYSZUKIWARKA
-searchInput.addEventListener("input", renderProducts);
