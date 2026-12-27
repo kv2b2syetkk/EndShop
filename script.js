@@ -160,3 +160,45 @@ categoryButtons.forEach(button => {
 });
 
 searchInput.addEventListener("input", renderProducts);
+
+
+const productModal = document.getElementById("productModal");
+const closeModal = document.getElementById("closeModal");
+
+productList.addEventListener("click", (event) => {
+  const card = event.target.closest(".product-card");
+
+  if (!card) return;
+
+  const product = products.find(
+    item => item.id === card.dataset.productId
+  );
+
+  if (!product) return;
+
+  document.getElementById("modalImage").src = product.image;
+  document.getElementById("modalName").textContent = product.name;
+  document.getElementById("modalNumber").textContent = "#" + product.id;
+  document.getElementById("modalPrice").textContent = product.price + "$";
+  document.getElementById("modalPurchased").textContent = product.purchased;
+  document.getElementById("modalGifted").textContent = "EndShop";
+
+  productModal.classList.add("open");
+});
+
+closeModal.addEventListener("click", () => {
+  productModal.classList.remove("open");
+});
+
+productModal.addEventListener("click", (event) => {
+  if (event.target === productModal) {
+    productModal.classList.remove("open");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    productModal.classList.remove("open");
+  }
+});
+
