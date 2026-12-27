@@ -1,3 +1,4 @@
+
 const products = [
     // GLOWKI
     {
@@ -94,9 +95,16 @@ const products = [
     }
 ];
 
-const categoryButtons = document.querySelectorAll(".category-btn");
-const productList = document.getElementById("productList");
+// ELEMENTY STRONY
+const enterButton = document.getElementById("enterButton");
+const welcome = document.getElementById("welcome");
+const categoriesSection = document.getElementById("categories");
+
+const categoryButtons = document.querySelectorAll(".category-card");
+const categoryTitle = document.getElementById("categoryTitle");
+const searchLabel = document.getElementById("searchLabel");
 const searchInput = document.getElementById("searchInput");
+const productList = document.getElementById("productList");
 
 const productModal = document.getElementById("productModal");
 const closeModal = document.getElementById("closeModal");
@@ -110,21 +118,36 @@ const modalGifted = document.getElementById("modalGifted");
 
 let activeCategory = "Glowki";
 
+// WEJSCIE DO SKLEPU
+enterButton.addEventListener("click", () => {
+    welcome.hidden = true;
+    categoriesSection.hidden = false;
+
+    renderProducts();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+// RENDEROWANIE PRODUKTOW
 function renderProducts() {
     productList.innerHTML = "";
 
-    const searchText = searchInput
-        ? searchInput.value.toLowerCase().trim()
-        : "";
+    const searchText = searchInput.value
+        .toLowerCase()
+        .trim();
 
     const filteredProducts = products.filter(product => {
-        const matchesCategory = product.category === activeCategory;
+        const correctCategory =
+            product.category === activeCategory;
 
-        const matchesSearch =
+        const correctSearch =
             product.name.toLowerCase().includes(searchText) ||
             product.id.toLowerCase().includes(searchText);
 
-        return matchesCategory && matchesSearch;
+        return correctCategory && correctSearch;
     });
 
     if (filteredProducts.length === 0) {
@@ -137,79 +160,107 @@ function renderProducts() {
     }
 
     filteredProducts.forEach(product => {
-        const card = document.createElement("div");
+        const card = document.createElement("article");
         card.className = "product-card";
 
-        card.innerHTML = `
-            <img src="${product.image}" alt="${product.name}">
-            <h3>${product.name}</h3>
-            <p>${product.price}</p>
-            <span>${product.id}</span>
-            <button class="details-btn">SZCZEGOLY</button>
-        `;
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.name;
 
-        card.addEventListener("click", () => {
+        image.addEventListener("error", () => {
+            image.alt = "Nie znaleziono zdjecia";
+        }, { once: true });
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const price = document.createElement("p");
+        price.textContent = product.price;
+
+        const number = document.createElement("span");
+        number.textContent = product.id;
+
+        const detailsButton = document.createElement("button");
+        detailsButton.className = "details-btn";
+        detailsButton.type = "button";
+        detailsButton.textContent = "SZCZEGOLY";
+
+        detailsButton.addEventListener("click", () => {
             openProductModal(product);
         });
+
+        card.appendChild(image);
+        card.appendChild(name);
+        card.appendChild(price);
+        card.appendChild(number);
+        card.appendChild(detailsButton);
 
         productList.appendChild(card);
     });
 }
 
-function openProductModal(product) {
-    modalImage.src = product.image;
-    modalImage.alt = product.name;
-
-    modalNumber.textContent = product.id;
-    modalName.textContent = product.name;
-    modalPrice.textContent = product.price;
-    modalPurchased.textContent = product.purchased;
-    modalGifted.textContent = product.giftedBy;
-
-    productModal.classList.add("active");
-}
-
-function hideProductModal() {
-    productModal.classList.remove("active");
-}
-
+// ZMIANA KATEGORII
 categoryButtons.forEach(button => {
     button.addEventListener("click", () => {
-        categoryButtons.forEach(btn => {
-            btn.classList.remove("active");
+        categoryButtons.forEach(categoryButton => {
+            categoryButton.classList.remove("active");
         });
 
         button.classList.add("active");
+
         activeCategory = button.dataset.category;
 
-        if (searchInput) {
-            searchInput.value = "";
-        }
+        categoryTitle.textContent = activeCategory;
+        searchLabel.textContent =
+            "Szukaj w kategorii: " + activeCategory;
+
+        searchInput.value = "";
 
         renderProducts();
     });
 });
 
-if (searchInput) {
-    searchInput.addEventListener("input", renderProducts);
+// WYSZUKIWARKA
+searchInput.addEventListener("input", renderProducts);
+
+// OTWIERANIE SZCZEGOLOW
+function openProductModal(product) {
+    modalImage.src = product.image;
+    modalImage.alt = product.name;
+
+    modalNumber.textContent = "#" + product.id;
+    modalName.textContent = product.name;
+    modalPrice.textContent = product.price;
+    modalPurchased.textContent = product.purchased;
+    modalGifted.textContent = product.giftedBy;
+
+    productModal.hidden = false;
+    productModal.classList.add("active");
+
+    document.body.style.overflow = "hidden";
 }
 
-if (closeModal) {
-    closeModal.addEventListener("click", hideProductModal);
+// ZAMYKANIE SZCZEGOLOW
+function hideProductModal() {
+    productModal.classList.remove("active");
+    productModal.hidden = true;
+
+    document.body.style.overflow = "";
 }
 
-if (productModal) {
-    productModal.addEventListener("click", event => {
-        if (event.target === productModal) {
-            hideProductModal();
-        }
-    });
-}
+closeModal.addEventListener("click", hideProductModal);
 
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
+productModal.addEventListener("click", event => {
+    if (event.target === productModal) {
         hideProductModal();
     }
 });
 
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !productModal.hidden) {
+        hideProductModal();
+    }
+});
+
+// START
 renderProducts();
