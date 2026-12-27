@@ -1,6 +1,14 @@
 
 const enterButton = document.getElementById("enterButton");
+const welcome = document.getElementById("welcome");
+const categories = document.getElementById("categories");
 
 enterButton.addEventListener("click", () => {
-  alert("Witaj w ENDShop! Sklep już wkrótce będzie dostępny!");
+  welcome.hidden = true;
+  categories.hidden = false;
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 });
