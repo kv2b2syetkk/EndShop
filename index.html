@@ -1,115 +1,124 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ENDShop | AxelCraft.pl</title>
+    <title>EndShop | AxelCraft.pl</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="topbar">
-        <a class="logo">ENDShop</a>
-        <span class="server">AxelCraft.pl</span>
+        <a href="#" class="logo">ENDShop</a>
+        <div class="server">AxelCraft.pl</div>
     </header>
 
-    <section class="hero" id="welcome">
-        <div class="welcome">
-            <p class="eyebrow">THE WORLD OF HEADS IS WAITING</p>
-
-            <h1>
-                WELCOME TO<br>
-                <span>ENDSHOP!</span>
-            </h1>
-
-            <p class="description">
-                Discover unique items and decorate your world
-                on AxelCraft.pl!
-            </p>
-
-            <button id="enterButton" type="button">
-                ENTER THE SHOP
-            </button>
-        </div>
-    </section>
-
-    <section class="shop-layout" id="categories" hidden>
-
-        <aside class="sidebar">
-            <h2>CATEGORIES</h2>
-
-            <button class="category-card heads active" data-category="Glowki">
-                HEADS
-            </button>
-
-            <button class="category-card banners" data-category="Bannery">
-                BANNERS
-            </button>
-
-            <button class="category-card maps" data-category="Map-Arty">
-                MAP-ARTS
-            </button>
-
-            <button class="category-card packs" data-category="Pakiety">
-                PACKAGES
-            </button>
-
-            <button class="category-card costumes" data-category="Kostiumy">
-                COSTUMES
-            </button>
-
-            <button class="category-card figures" data-category="Figurki">
-                FIGURES
-            </button>
-
-            <button class="category-card furniture" data-category="Meble">
-                FURNITURE
-            </button>
-        </aside>
-
-        <main class="shop-content">
-            <h1 id="categoryTitle">HEADS</h1>
-
-            <p class="shop-subtitle">
-                Find the perfect items for your world!
-            </p>
-
-            <div class="search-container">
-                <label class="search-label" id="searchLabel" for="searchInput">
-                    Search in: Glowki
-                </label>
-
-                <div class="search-box">
-                    <span class="search-icon">⌕</span>
-
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Enter item name or number..."
-                        autocomplete="off"
-                    >
-                </div>
+    <main>
+        <section class="hero" id="welcome">
+            <div class="welcome">
+                <p class="eyebrow">OFICJALNY KATALOG AXELCRAFT</p>
+                <h1>WITAJ W <span>ENDSHOP!</span></h1>
+                <p class="description">
+                    Odkrywaj wyjatkowe przedmioty i poznaj nasza kolekcje!
+                </p>
+                <button id="enterButton">WEJDZ DO SKLEPU</button>
             </div>
+        </section>
 
-            <div class="product-grid" id="productList"></div>
-        </main>
-    </section>
+        <section class="shop-layout" id="categories" hidden>
+            <aside class="sidebar">
+                <h2>KATEGORIE</h2>
+
+                <button class="category-card heads active" data-category="Glowki">
+                    GLOWKI
+                </button>
+
+                <button class="category-card banners" data-category="Bannery">
+                    BANNERY
+                </button>
+
+                <button class="category-card maps" data-category="Map-Arty">
+                    MAP-ARTY
+                </button>
+
+                <button class="category-card packs" data-category="Pakiety">
+                    PAKIETY
+                </button>
+
+                <button class="category-card costumes" data-category="Kostiumy">
+                    KOSTIUMY
+                </button>
+
+                <button class="category-card figures" data-category="Figurki">
+                    FIGURKI
+                </button>
+
+                <button class="category-card furniture" data-category="Meble">
+                    MEBLE
+                </button>
+            </aside>
+
+            <section class="shop-content">
+                <h1 id="categoryTitle">Glowki</h1>
+                <p class="shop-subtitle">
+                    Przegladaj dostepne przedmioty w tej kategorii.
+                </p>
+
+                <div class="search-container">
+                    <label class="search-label" id="searchLabel" for="searchInput">
+                        Szukaj w kategorii: Glowki
+                    </label>
+
+                    <div class="search-box">
+                        <span class="search-icon">⌕</span>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Wpisz nazwe lub numer przedmiotu..."
+                        >
+                    </div>
+                </div>
+
+                <div class="product-grid" id="productList"></div>
+            </section>
+        </section>
+    </main>
+
+    <!-- PRODUCT DETAILS MODAL -->
 
     <div class="modal" id="productModal" hidden>
         <div class="modal-content">
-            <button class="close-modal" id="closeModal" type="button">X</button>
 
-            <img id="modalImage" src="" alt="">
+            <button class="close-modal" id="closeModal" aria-label="Zamknij">
+                &times;
+            </button>
 
-            <h2 id="modalName"></h2>
-            <p class="modal-number" id="modalNumber"></p>
-
-            <div class="details">
-                <p>Price: <span id="modalPrice"></span></p>
-                <p>Total purchases: <span id="modalPurchased"></span></p>
-                <p>Gifted by: <span id="modalGifted"></span></p>
+            <div class="modal-image-area">
+                <img id="modalImage" src="" alt="Zdjecie produktu">
             </div>
+
+            <div class="modal-information">
+                <p class="modal-number" id="modalNumber">#001</p>
+                <h2 id="modalName">Nazwa produktu</h2>
+
+                <div class="details">
+                    <div class="detail-row">
+                        <span>Cena:</span>
+                        <strong id="modalPrice">5$</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Laczna ilosc kupien:</span>
+                        <strong id="modalPurchased">0</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Podarowane przez:</span>
+                        <strong id="modalGifted">EndShop</strong>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
