@@ -92,7 +92,17 @@ const products = [
         purchased: 0,
         giftedBy: "Antek0905",
         category: "Kostiumy"
+    },
+       {
+        id: "K002",
+        name: "Skull Guy",
+        image: "skull-guy.webp",
+        price: "7$",
+        purchased: 0,
+        giftedBy: "Antek0905",
+        category: "Kostiumy"
     }
+    
 ];
 
 // ELEMENTY STRONY
