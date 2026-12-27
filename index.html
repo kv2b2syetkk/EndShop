@@ -2,151 +2,64 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>ENDShop | AxelCraft.pl</title>
-
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EndShop | AxelCraft.pl</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- GÓRNY PASEK -->
-  <header class="topbar">
-    <a class="logo">ENDShop</a>
-    <span class="server">AxelCraft.pl</span>
-  </header>
+    <header class="topbar">
+        <div class="logo">END<span>SHOP</span></div>
+        <div class="server">AxelCraft.pl</div>
+    </header>
 
-  <!-- STRONA POWITALNA -->
-  <section class="hero" id="welcome">
+    <main class="main-layout">
 
-    <div class="welcome">
+        <aside class="sidebar">
+            <h2>KATEGORIE</h2>
 
-      <p class="eyebrow">
-        ŚWIAT GŁÓWEK CZEKA NA CIEBIE
-      </p>
+            <button class="category active" data-category="Glowki">GŁÓWKI</button>
+            <button class="category" data-category="Bannery">BANNERY</button>
+            <button class="category" data-category="Map-Arty">MAP-ARTY</button>
+            <button class="category" data-category="Pakiety">PAKIETY</button>
+            <button class="category" data-category="Kostiumy">KOSTIUMY</button>
+            <button class="category" data-category="Figurki">FIGURKI</button>
+            <button class="category" data-category="Meble">MEBLE</button>
+        </aside>
 
-      <h1>
-        WITAJ W<br>
-        <span>ENDSHOP!</span>
-      </h1>
+        <section class="catalog">
+            <div class="catalog-header">
+                <h1 id="categoryTitle">GŁÓWKI</h1>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Szukaj w: Główki..."
+                >
+            </div>
 
-      <p class="description">
-        Odkrywaj wyjątkowe przedmioty i udekoruj swój świat
-        na serwerze AxelCraft.pl!
-      </p>
-
-      <button id="enterButton">
-        WEJDŹ DO SKLEPU
-      </button>
-
-    </div>
-
-  </section>
-
-
-  <!-- SKLEP -->
-  <section class="shop-layout" id="categories" hidden>
-
-    <!-- BOCZNE MENU -->
-    <aside class="sidebar">
-
-      <h2>KATEGORIE</h2>
-
-      <button class="category-card heads active"
-        data-category="Glowki">
-        GLOWKI
-      </button>
-
-      <button class="category-card banners"
-        data-category="Bannery">
-        BANNERY
-      </button>
-
-      <button class="category-card maps"
-        data-category="Map-Arty">
-        MAP-ARTY
-      </button>
-
-      <button class="category-card packs"
-        data-category="Pakiety">
-        PAKIETY
-      </button>
-
-      <button class="category-card costumes"
-        data-category="Kostiumy">
-        KOSTIUMY
-      </button>
-
-      <button class="category-card figures"
-        data-category="Figurki">
-        FIGURKI
-      </button>
-
-      <button class="category-card furniture"
-        data-category="Meble">
-        MEBLE
-      </button>
-
-    </aside>
-
-
-    <!-- GŁÓWNA ZAWARTOŚĆ -->
-    <main class="shop-content">
-
-      <h1 id="categoryTitle">
-        GLOWKI
-      </h1>
-
-      <p class="shop-subtitle">
-        Znajdź idealne przedmioty dla siebie!
-      </p>
-
-      <!-- WYSZUKIWARKA -->
-      <div class="search-container">
-
-        <span class="search-label" id="searchLabel">
-          Szukaj w: Glowki
-        </span>
-
-        <div class="search-box">
-
-          <span class="search-icon">⌕</span>
-
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Wpisz nazwę produktu..."
-            autocomplete="off"
-          >
-
-        </div>
-
-      </div>
-
-
-      <!-- PRODUKTY -->
-      <div class="product-grid" id="productList">
-
-        <div class="empty-products">
-          <span>🛒</span>
-
-          <h3>SKLEP JEST PUSTY</h3>
-
-          <p>
-            Wkrótce pojawią się tutaj produkty!
-          </p>
-        </div>
-
-      </div>
+            <div id="productList" class="product-grid"></div>
+        </section>
 
     </main>
 
-  </section>
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <button id="closeModal" class="close-modal">×</button>
 
+            <img id="modalImage" src="" alt="">
 
-  <script src="script.js"></script>
+            <h2 id="modalName"></h2>
+            <p id="modalNumber"></p>
 
+            <div class="details">
+                <p>Cena: <span id="modalPrice"></span></p>
+                <p>Łączna ilość kupień: <span id="modalPurchased"></span></p>
+                <p>Podarowane przez: <span id="modalGifted"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
