@@ -106,7 +106,8 @@ let currentCategory = "Glowki";
 let currentFilter = "Wszystkie";
 
 const welcome = document.getElementById("welcome");
-const shop = document.getElementById("categories");
+const shop = document.getElementById("shop");
+
 const enterButton = document.getElementById("enterButton");
 
 const categoryTitle = document.getElementById("categoryTitle");
@@ -120,9 +121,10 @@ const filterButton = document.getElementById("filterButton");
 const filterPanel = document.getElementById("filterPanel");
 
 const premiumButton = document.getElementById("premiumButton");
-const premiumDetails = document.getElementById("premiumDetails");
+const premiumModal = document.getElementById("premiumModal");
+const closePremium = document.getElementById("closePremium");
 
-const modal = document.getElementById("productModal");
+const productModal = document.getElementById("productModal");
 const closeModal = document.getElementById("closeModal");
 
 const modalImage = document.getElementById("modalImage");
@@ -143,7 +145,7 @@ enterButton.addEventListener("click", () => {
 });
 
 
-// KATEGORIE
+// ZMIANA KATEGORII
 
 document.querySelectorAll(".category-card").forEach(button => {
     button.addEventListener("click", () => {
@@ -168,13 +170,12 @@ document.querySelectorAll(".category-card").forEach(button => {
             "Przegladaj dostepne przedmioty w kategorii " + currentCategory + ".";
 
         searchInput.value = "";
-
         renderProducts();
     });
 });
 
 
-// WYSZUKIWANIE
+// WYSZUKIWARKA
 
 searchInput.addEventListener("input", renderProducts);
 
@@ -201,12 +202,12 @@ document.querySelectorAll(".filter-option").forEach(button => {
 });
 
 
-// RENDEROWANIE PRODUKTOW
+// WYSWIETLANIE PRODUKTOW
 
 function renderProducts() {
     const searchText = searchInput.value.toLowerCase().trim();
 
-    let filteredProducts = products.filter(product => {
+    const filteredProducts = products.filter(product => {
         const matchesCategory = product.category === currentCategory;
 
         const matchesSearch =
@@ -263,7 +264,7 @@ function renderProducts() {
 }
 
 
-// SZCZEGOLY PRODUKTU
+// OKNO PRODUKTU
 
 function openProduct(product) {
     modalImage.src = product.image;
@@ -276,42 +277,44 @@ function openProduct(product) {
     modalGifted.textContent = product.gifted;
     modalCategory.textContent = product.category;
 
-    modal.hidden = false;
+    productModal.hidden = false;
 }
 
 closeModal.addEventListener("click", () => {
-    modal.hidden = true;
+    productModal.hidden = true;
 });
 
-modal.addEventListener("click", event => {
-    if (event.target === modal) {
-        modal.hidden = true;
+productModal.addEventListener("click", event => {
+    if (event.target === productModal) {
+        productModal.hidden = true;
     }
 });
+
+
+// OKNO PREMIUM
+
+premiumButton.addEventListener("click", () => {
+    premiumModal.hidden = false;
+});
+
+closePremium.addEventListener("click", () => {
+    premiumModal.hidden = true;
+});
+
+premiumModal.addEventListener("click", event => {
+    if (event.target === premiumModal) {
+        premiumModal.hidden = true;
+    }
+});
+
+
+// ZAMYKANIE OKIEN KLAWISZEM ESCAPE
 
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
-        modal.hidden = true;
+        productModal.hidden = true;
+        premiumModal.hidden = true;
         filterPanel.hidden = true;
-    }
-});
-
-
-// PREMIUM
-
-premiumButton.addEventListener("click", () => {
-    premiumDetails.hidden = !premiumDetails.hidden;
-
-    const isOpen = !premiumDetails.hidden;
-
-    premiumButton.querySelector(".premium-cta").textContent =
-        isOpen ? "UKRYJ PRZYWILEJE ↑" : "ZOBACZ PRZYWILEJE ↓";
-
-    if (isOpen) {
-        premiumDetails.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
     }
 });
 
