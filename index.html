@@ -7,231 +7,220 @@
     <title>EndShop | AxelCraft.pl</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- GORNY PASEK -->
-    <header class="topbar">
-        <a href="#" class="logo">END<span>SHOP</span></a>
-        <div class="server">AxelCraft.pl</div>
-    </header>
+<header class="topbar">
+    <div class="logo">END<span>SHOP</span></div>
+    <div class="server">AXELCRAFT.PL</div>
+</header>
 
+<section class="hero" id="welcome">
+    <div class="hero-content">
+        <p class="eyebrow">AXELCRAFT.PL</p>
+        <h1>Witaj w <span>EndShop</span></h1>
+        <p class="description">
+            Odkryj katalog przedmiotow dostepnych na naszym serwerze.
+        </p>
+        <button id="enterButton">WEJDZ DO SKLEPU</button>
+    </div>
+</section>
 
-    <!-- EKRAN POWITALNY -->
-    <section class="hero" id="welcome">
-        <div class="welcome">
-            <p class="eyebrow">AXELCRAFT.PL</p>
-            <h1>Witaj w <span>EndShop</span></h1>
-            <p class="description">
-                Oficjalny katalog przedmiotow dostepnych na Twojej dzialce.
-            </p>
+<main class="shop-layout" id="categories" hidden>
 
-            <button id="enterButton">
-                WEJDZ DO SKLEPU
-            </button>
-        </div>
-    </section>
+    <aside class="sidebar">
+        <h2>Kategorie</h2>
 
+        <button class="category-card heads active" data-category="Glowki">Glowki</button>
+        <button class="category-card banners" data-category="Bannery">Bannery</button>
+        <button class="category-card maparts" data-category="Map-Arty">Map-Arty</button>
+        <button class="category-card packages" data-category="Pakiety">Pakiety</button>
+        <button class="category-card costumes" data-category="Kostiumy">Kostiumy</button>
+        <button class="category-card figures" data-category="Figurki">Figurki</button>
+        <button class="category-card furniture" data-category="Meble">Meble</button>
+    </aside>
 
-    <!-- KATALOG -->
-    <main class="shop-layout" id="categories" hidden>
+    <section class="shop-content">
 
-        <!-- MENU KATEGORII -->
-        <aside class="sidebar">
-            <h2>KATEGORIE</h2>
-
-            <button class="category-card heads" data-category="Glowki">
-                Glowki
-            </button>
-
-            <button class="category-card banners" data-category="Bannery">
-                Bannery
-            </button>
-
-            <button class="category-card maps" data-category="Map-Arty">
-                Map-Arty
-            </button>
-
-            <button class="category-card packs" data-category="Pakiety">
-                Pakiety
-            </button>
-
-            <button class="category-card costumes" data-category="Kostiumy">
-                Kostiumy
-            </button>
-
-            <button class="category-card figures" data-category="Figurki">
-                Figurki
-            </button>
-
-            <button class="category-card furniture" data-category="Meble">
-                Meble
-            </button>
-
-            <button class="category-card premium" data-category="PREMIUM">
-                PREMIUM
-            </button>
-        </aside>
-
-
-        <!-- ZAWARTOSC KATALOGU -->
-        <section class="shop-content">
-
-            <div class="section-heading">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">KATALOG AXELCRAFT</p>
                 <h1 id="categoryTitle">Glowki</h1>
-                <p class="shop-subtitle">
-                    Przegladaj dostepne produkty.
+                <p class="shop-subtitle" id="categoryDescription">
+                    Przegladaj dostepne glowki.
                 </p>
             </div>
-
-
-            <!-- WYSZUKIWARKA I FILTRY -->
-            <div class="search-container">
-
-                <label class="search-label" for="searchInput">
-                    Szukaj w katalogu
-                </label>
-
-                <div class="search-row">
-
-                    <div class="search-box">
-                        <span class="search-icon">⌕</span>
-
-                        <input
-                            type="text"
-                            id="searchInput"
-                            placeholder="Wpisz nazwe produktu..."
-                        >
-                    </div>
-
-                    <button id="filterButton" class="filter-button">
-                        Filtry
-                    </button>
-
-                </div>
-
-
-                <div id="filterPanel" class="filter-panel" hidden>
-
-                    <label for="subcategoryFilter">
-                        Kategorie glowek:
-                    </label>
-
-                    <select id="subcategoryFilter">
-                        <option value="all">
-                            Wszystkie kategorie
-                        </option>
-                    </select>
-
-                </div>
-
-            </div>
-
-
-            <!-- PRODUKTY -->
-            <div class="product-grid" id="productList"></div>
-
-        </section>
-
-    </main>
-
-
-    <!-- OKNO SZCZEGOLOW PRODUKTU -->
-    <div class="modal" id="productModal" hidden>
-
-        <div class="modal-content">
-
-            <button id="closeModal" class="close-modal">
-                &times;
-            </button>
-
-            <div class="modal-image-area">
-                <img id="modalImage" src="" alt="Produkt">
-            </div>
-
-
-            <div class="modal-information">
-
-                <div id="modalNumber" class="modal-number"></div>
-
-                <h2 id="modalName"></h2>
-
-
-                <!-- PODSTAWOWE INFORMACJE -->
-                <div class="details">
-
-                    <div class="detail-row">
-                        <span>Cena:</span>
-                        <strong id="modalPrice"></strong>
-                    </div>
-
-                    <div class="detail-row">
-                        <span>Laczna ilosc kupien:</span>
-                        <strong id="modalPurchased"></strong>
-                    </div>
-
-                    <div class="detail-row">
-                        <span>Podarowane przez:</span>
-                        <strong id="modalGifted"></strong>
-                    </div>
-
-                </div>
-
-
-                <!-- BONUSY PREMIUM -->
-                <div class="premium-benefits" id="premiumBenefits" hidden>
-
-                    <h3>PRZYWILEJE PREMIUM</h3>
-
-                    <ol>
-                        <li>
-                            Dostep do strefy PREMIUM
-                            (wiecej glowek, bannerow i figurek).
-                        </li>
-
-                        <li>
-                            Znizka na Glowki (-20%).
-                        </li>
-
-                        <li>
-                            Znizka na Bannery (-20%).
-                        </li>
-
-                        <li>
-                            Mozliwosc otworzenia wlasnego mini stoiska
-                            (24 przedmioty zamiast 12).
-                        </li>
-
-                        <li>
-                            Darmowa figurka.
-                        </li>
-
-                        <li>
-                            Specjalny Pakiet PREMIUM.
-                        </li>
-                    </ol>
-
-                    <p class="premium-extra">
-                        I wiele wiecej!
-                    </p>
-
-                </div>
-
-            </div>
-
         </div>
 
+        <div class="premium-area">
+            <button class="premium-banner" id="premiumButton">
+                <span class="premium-label">EXCLUSIVE ACCESS</span>
+                <span class="premium-title">PREMIUM</span>
+                <span class="premium-price">250$ / mies.</span>
+                <span class="premium-description">
+                    Odkryj wszystkie przywileje PREMIUM!
+                </span>
+                <span class="premium-cta">ZOBACZ PRZYWILEJE ↓</span>
+            </button>
+
+            <div class="premium-details" id="premiumDetails" hidden>
+                <h2>PRZYWILEJE PREMIUM</h2>
+
+                <div class="premium-benefit">
+                    <span>01</span>
+                    Dostep do strefy PREMIUM (wiecej glowek, bannerow i figurek).
+                </div>
+
+                <div class="premium-benefit">
+                    <span>02</span>
+                    Znizka na Glowki (-20%).
+                </div>
+
+                <div class="premium-benefit">
+                    <span>03</span>
+                    Znizka na Bannery (-20%).
+                </div>
+
+                <div class="premium-benefit">
+                    <span>04</span>
+                    Mozliwosc otworzenia wlasnego mini stoiska (24 przedmioty zamiast 12).
+                </div>
+
+                <div class="premium-benefit">
+                    <span>05</span>
+                    Darmowa figurka.
+                </div>
+
+                <div class="premium-benefit">
+                    <span>06</span>
+                    Specjalny Pakiet PREMIUM.
+                </div>
+
+                <p class="premium-extra">I wiele wiecej!</p>
+            </div>
+        </div>
+
+        <div class="search-tools">
+            <div class="search-container">
+                <label class="search-label" for="searchInput">Szukaj przedmiotu</label>
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Wpisz nazwe lub numer..."
+                    >
+                </div>
+            </div>
+
+            <div class="filter-container">
+                <button id="filterButton" class="filter-button">
+                    ☰ Filtry
+                </button>
+
+                <div class="filter-panel" id="filterPanel" hidden>
+                    <button class="filter-option active" data-filter="Wszystkie">
+                        Wszystkie
+                    </button>
+                    <button class="filter-option" data-filter="Alfabety">Alfabety</button>
+                    <button class="filter-option" data-filter="Cyfry">Cyfry</button>
+                    <button class="filter-option" data-filter="Inne znaki">Inne znaki</button>
+                    <button class="filter-option" data-filter="Owoce">Owoce</button>
+                    <button class="filter-option" data-filter="Warzywa">Warzywa</button>
+                    <button class="filter-option" data-filter="Jedzenie">Jedzenie</button>
+                    <button class="filter-option" data-filter="Ogrod (krzaki / liscie)">Ogrod (krzaki / liscie)</button>
+                    <button class="filter-option" data-filter="Ogrod (kwiaty)">Ogrod (kwiaty)</button>
+                    <button class="filter-option" data-filter="Ogrod (drewno)">Ogrod (drewno)</button>
+                    <button class="filter-option" data-filter="Zwierzeta (domowe)">Zwierzeta (domowe)</button>
+                    <button class="filter-option" data-filter="Zwierzeta (dzikie)">Zwierzeta (dzikie)</button>
+                    <button class="filter-option" data-filter="Zwierzeta (dzungla)">Zwierzeta (dzungla)</button>
+                    <button class="filter-option" data-filter="Zwierzeta (woda)">Zwierzeta (woda)</button>
+                    <button class="filter-option" data-filter="Zwierzeta (pustynia)">Zwierzeta (pustynia)</button>
+                    <button class="filter-option" data-filter="Zwierzeta (las, gory)">Zwierzeta (las, gory)</button>
+                    <button class="filter-option" data-filter="Zwierzeta (powietrze)">Zwierzeta (powietrze)</button>
+                    <button class="filter-option" data-filter="Zwierzeta (gory)">Zwierzeta (gory)</button>
+                    <button class="filter-option" data-filter="Zwierzeta (zimowe)">Zwierzeta (zimowe)</button>
+                    <button class="filter-option" data-filter="Bloki (redstone)">Bloki (redstone)</button>
+                    <button class="filter-option" data-filter="Bloki (zwykle)">Bloki (zwykle)</button>
+                    <button class="filter-option" data-filter="Bloki (mody)">Bloki (mody)</button>
+                    <button class="filter-option" data-filter="Bloki (Nether)">Bloki (Nether)</button>
+                    <button class="filter-option" data-filter="Bloki (End)">Bloki (End)</button>
+                    <button class="filter-option" data-filter="Kraje (Europa)">Kraje (Europa)</button>
+                    <button class="filter-option" data-filter="Kraje (Afryka)">Kraje (Afryka)</button>
+                    <button class="filter-option" data-filter="Kraje (Azja)">Kraje (Azja)</button>
+                    <button class="filter-option" data-filter="Kraje (Ameryka Polnocna)">Kraje (Ameryka Polnocna)</button>
+                    <button class="filter-option" data-filter="Kraje (Ameryka Poludniowa)">Kraje (Ameryka Poludniowa)</button>
+                    <button class="filter-option" data-filter="Kraje (Australia)">Kraje (Australia)</button>
+                    <button class="filter-option" data-filter="Ludzie (Muzycy)">Ludzie (Muzycy)</button>
+                    <button class="filter-option" data-filter="Ludzie (Pracownicy)">Ludzie (Pracownicy)</button>
+                    <button class="filter-option" data-filter="Ludzie (Straznicy)">Ludzie (Straznicy)</button>
+                    <button class="filter-option" data-filter="Horror">Horror</button>
+                    <button class="filter-option" data-filter="Kino (wampiry itd.)">Kino (wampiry itd.)</button>
+                    <button class="filter-option" data-filter="Swieta Bozego Narodzenia">Swieta Bozego Narodzenia</button>
+                    <button class="filter-option" data-filter="Wielkanoc">Wielkanoc</button>
+                    <button class="filter-option" data-filter="Halloween">Halloween</button>
+                    <button class="filter-option" data-filter="Nowy rok">Nowy rok</button>
+                    <button class="filter-option" data-filter="Geometry Dash">Geometry Dash</button>
+                    <button class="filter-option" data-filter="Roblox">Roblox</button>
+                    <button class="filter-option" data-filter="FNAF">FNAF</button>
+                    <button class="filter-option" data-filter="FNF">FNF</button>
+                    <button class="filter-option" data-filter="Fortnite">Fortnite</button>
+                    <button class="filter-option" data-filter="Axolotle">Axolotle</button>
+                    <button class="filter-option" data-filter="Kurczaki">Kurczaki</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-grid" id="productList"></div>
+
+        <p class="empty-message" id="emptyMessage" hidden>
+            Nie znaleziono zadnych przedmiotow.
+        </p>
+
+    </section>
+</main>
+
+<div class="modal" id="productModal" hidden>
+    <div class="modal-content">
+        <button class="close-modal" id="closeModal">✕</button>
+
+        <div class="modal-image-area">
+            <img id="modalImage" src="" alt="">
+        </div>
+
+        <div class="modal-information">
+            <p class="modal-number" id="modalNumber"></p>
+            <h2 id="modalName"></h2>
+
+            <div class="details">
+                <div class="detail-row">
+                    <span>Cena:</span>
+                    <strong id="modalPrice"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Laczna ilosc kupien:</span>
+                    <strong id="modalPurchased"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Podarowane przez:</span>
+                    <strong id="modalGifted"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Kategoria:</span>
+                    <strong id="modalCategory"></strong>
+                </div>
+            </div>
+        </div>
     </div>
+</div>
 
+<footer>
+    <p>ENDSHOP | AXELCRAFT.PL</p>
+    <span>© 2026 EndShop</span>
+</footer>
 
-    <!-- STOPKA -->
-    <footer>
-        END<span>SHOP</span> | AxelCraft.pl
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
-
+<script src="script.js"></script>
 </body>
 </html>
