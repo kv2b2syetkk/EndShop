@@ -1,488 +1,441 @@
 
-const products = [
-    // GLOWKI
-    {
-        id: "001",
-        name: "Zloty blok",
-        image: "gold-block.webp",
-        price: "5$",
-        purchased: 0,
-        giftedBy: "Brak",
-        category: "Glowki",
-        subcategory: "Bloki (zwykle)"
-    },
-    {
-        id: "002",
-        name: "Blok TNT",
-        image: "tnt-block.webp",
-        price: "5$",
-        purchased: 0,
-        giftedBy: "Brak",
-        category: "Glowki",
-        subcategory: "Bloki (zwykle)"
-    },
-    {
-        id: "003",
-        name: "Blok trawy",
-        image: "grass-block.webp",
-        price: "5$",
-        purchased: 0,
-        giftedBy: "Brak",
-        category: "Glowki",
-        subcategory: "Bloki (zwykle)"
-    },
-    {
-        id: "004",
-        name: "Blok melona",
-        image: "melon-full-block.webp",
-        price: "5$",
-        purchased: 0,
-        giftedBy: "Brak",
-        category: "Glowki",
-        subcategory: "Owoce"
-    },
-    {
-        id: "005",
-        name: "Bala debowa",
-        image: "oak-log.webp",
-        price: "5$",
-        purchased: 0,
-        giftedBy: "Brak",
-        category: "Glowki",
-        subcategory: "Ogród (drewno)"
-    },
-    {
-        id: "006",
-        name: "Dynia",
-        image: "pumpkin.webp",
-        price: "5$",
-        purchased: 0,
-        giftedBy: "Brak",
-        category: "Glowki",
-        subcategory: "Owoce"
-    },
-    {
-        id: "007",
-        name: "Piec",
-        image: "furnace.webp",
-        price: "5$",
-        purchased: 0,
-        giftedBy: "Brak",
-        category: "Glowki",
-        subcategory: "Bloki (zwykle)"
-    },
-    {
-        id: "008",
-        name: "Stol rzemieslniczy",
-        image: "crafting-table.webp",
-        price: "5$",
-        purchased: 0,
-        giftedBy: "Brak",
-        category: "Glowki",
-        subcategory: "Bloki (zwykle)"
-    },
-    {
-        id: "009",
-        name: "Mala skrzynia",
-        image: "normal-small-chest.webp",
-        price: "5$",
-        purchased: 0,
-        giftedBy: "Brak",
-        category: "Glowki",
-        subcategory: "Bloki (zwykle)"
-    },
+document.addEventListener("DOMContentLoaded", () => {
 
-    // KOSTIUMY
-    {
-        id: "K001",
-        name: "Blue Bear",
-        image: "blue-bear.webp",
-        price: "7$",
-        purchased: 0,
-        giftedBy: "Antek0905",
-        category: "Kostiumy"
-    }
-];
+    // ==============================
+    // PRODUKTY
+    // ==============================
 
-// 45 PODKATEGORII GLOWEK
-const headSubcategories = [
-    "Alfabety",
-    "Cyfry",
-    "Inne znaki",
-    "Owoce",
-    "Warzywa",
-    "Jedzenie",
-
-    "Ogród (krzaki / liście)",
-    "Ogród (kwiaty)",
-    "Ogród (drewno)",
-
-    "Zwierzęta (domowe)",
-    "Zwierzęta (dzikie)",
-    "Zwierzęta (dżungla)",
-    "Zwierzęta (woda)",
-    "Zwierzęta (pustynia)",
-    "Zwierzęta (las, góry)",
-    "Zwierzęta (powietrze)",
-    "Zwierzęta (osa)",
-    "Zwierzęta (zimowe)",
-
-    "Bloki (redstone)",
-    "Bloki (zwykłe)",
-    "Bloki (mody)",
-    "Bloki (Nether)",
-    "Bloki (End)",
-
-    "Kraje (Europa)",
-    "Kraje (Afryka)",
-    "Kraje (Azja)",
-    "Kraje (Ameryka Północna)",
-    "Kraje (Ameryka Południowa)",
-    "Kraje (Australia)",
-
-    "Ludzie (Muzycy)",
-    "Ludzie (Pracownicy)",
-    "Ludzie (Strażnicy)",
-
-    "Horror",
-    "Kino (wampiry itd.)",
-    "Święta Bożego Narodzenia",
-    "Wielkanoc",
-    "Halloween",
-    "Nowy rok",
-    "Geometry Dash",
-    "Roblox",
-    "FNAF",
-    "FNF",
-    "Fortnite",
-    "Axolotle",
-    "Kurczaki"
-];
-
-// ELEMENTY HTML
-const enterButton = document.getElementById("enterButton");
-const welcome = document.getElementById("welcome");
-const categoriesSection = document.getElementById("categories");
-
-const categoryButtons = document.querySelectorAll(".category-card");
-const categoryTitle = document.getElementById("categoryTitle");
-const searchLabel = document.getElementById("searchLabel");
-const searchInput = document.getElementById("searchInput");
-const productList = document.getElementById("productList");
-
-const productModal = document.getElementById("productModal");
-const closeModal = document.getElementById("closeModal");
-
-const modalImage = document.getElementById("modalImage");
-const modalNumber = document.getElementById("modalNumber");
-const modalName = document.getElementById("modalName");
-const modalPrice = document.getElementById("modalPrice");
-const modalPurchased = document.getElementById("modalPurchased");
-const modalGifted = document.getElementById("modalGifted");
-
-// STAN
-let activeCategory = "Glowki";
-let activeSubcategory = null;
-
-// TWORZENIE MIEJSCA NA PODKATEGORIE
-const subcategoryList = document.createElement("div");
-subcategoryList.id = "subcategoryList";
-
-productList.before(subcategoryList);
-
-// STYLE PODKATEGORII
-const subcategoryStyles = document.createElement("style");
-
-subcategoryStyles.textContent = `
-    #subcategoryList {
-        display: none;
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-        gap: 12px;
-        margin: 25px 0;
-    }
-
-    .subcategory-btn {
-        min-height: 65px;
-        padding: 15px;
-        border: 1px solid rgba(190, 130, 255, 0.3);
-        border-radius: 10px;
-        background: rgba(130, 65, 190, 0.2);
-        color: white;
-        font-family: inherit;
-        font-size: 10px;
-        text-align: center;
-        transition: 0.2s;
-    }
-
-    .subcategory-btn:hover,
-    .subcategory-btn.active {
-        background: #783bb0;
-        border-color: #d8a7ff;
-        box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
-        transform: translateY(-2px);
-    }
-
-    .back-subcategories {
-        margin: 20px 0;
-        padding: 12px 17px;
-        border: 1px solid #a855f7;
-        border-radius: 8px;
-        background: transparent;
-        color: white;
-        font-family: inherit;
-        font-size: 10px;
-        cursor: pointer;
-    }
-
-    .back-subcategories:hover {
-        background: #7434ad;
-    }
-`;
-
-document.head.appendChild(subcategoryStyles);
-
-// WEJSCIE DO SKLEPU
-enterButton.addEventListener("click", () => {
-    welcome.hidden = true;
-    categoriesSection.hidden = false;
-
-    showCategory("Glowki");
-});
-
-// PODKATEGORIE
-function renderSubcategories() {
-    subcategoryList.innerHTML = "";
-    subcategoryList.style.display = "grid";
-
-    headSubcategories.forEach(subcategory => {
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "subcategory-btn";
-        button.textContent = subcategory;
-
-        if (activeSubcategory === subcategory) {
-            button.classList.add("active");
+    const products = [
+        {
+            id: "001",
+            name: "Zloty blok",
+            price: "5$",
+            purchased: 0,
+            gifted: "Brak",
+            image: "gold-block.webp",
+            category: "Glowki",
+            subcategory: "Bloki (zwykle)"
+        },
+        {
+            id: "002",
+            name: "Blok TNT",
+            price: "5$",
+            purchased: 0,
+            gifted: "Brak",
+            image: "tnt-block.webp",
+            category: "Glowki",
+            subcategory: "Bloki (zwykle)"
+        },
+        {
+            id: "003",
+            name: "Blok trawy",
+            price: "5$",
+            purchased: 0,
+            gifted: "Brak",
+            image: "grass-block.webp",
+            category: "Glowki",
+            subcategory: "Bloki (zwykle)"
+        },
+        {
+            id: "004",
+            name: "Blok melona",
+            price: "5$",
+            purchased: 0,
+            gifted: "Brak",
+            image: "melon-full-block.webp",
+            category: "Glowki",
+            subcategory: "Owoce"
+        },
+        {
+            id: "005",
+            name: "Bala debowa",
+            price: "5$",
+            purchased: 0,
+            gifted: "Brak",
+            image: "oak-log.webp",
+            category: "Glowki",
+            subcategory: "Ogrod (drewno)"
+        },
+        {
+            id: "006",
+            name: "Dynia",
+            price: "5$",
+            purchased: 0,
+            gifted: "Brak",
+            image: "pumpkin.webp",
+            category: "Glowki",
+            subcategory: "Warzywa"
+        },
+        {
+            id: "007",
+            name: "Piec",
+            price: "5$",
+            purchased: 0,
+            gifted: "Brak",
+            image: "furnace.webp",
+            category: "Glowki",
+            subcategory: "Bloki (zwykle)"
+        },
+        {
+            id: "008",
+            name: "Stol rzemieslniczy",
+            price: "5$",
+            purchased: 0,
+            gifted: "Brak",
+            image: "crafting-table.webp",
+            category: "Glowki",
+            subcategory: "Bloki (zwykle)"
+        },
+        {
+            id: "009",
+            name: "Mala skrzynia",
+            price: "5$",
+            purchased: 0,
+            gifted: "Brak",
+            image: "normal-small-chest.webp",
+            category: "Glowki",
+            subcategory: "Bloki (zwykle)"
+        },
+        {
+            id: "K001",
+            name: "Blue Bear",
+            price: "7$",
+            purchased: 0,
+            gifted: "Antek0905",
+            image: "blue-bear.webp",
+            category: "Kostiumy",
+            subcategory: ""
         }
+    ];
 
-        button.addEventListener("click", () => {
-            activeSubcategory = subcategory;
+    // ==============================
+    // PODKATEGORIE GLOWEK
+    // ==============================
 
-            categoryTitle.textContent = subcategory;
-            searchLabel.textContent = "Szukaj w kategorii: " + subcategory;
+    const glowCategories = [
+        "Alfabety",
+        "Cyfry",
+        "Inne znaki",
+        "Owoce",
+        "Warzywa",
+        "Jedzenie",
+        "Ogrod (krzaki / liscie)",
+        "Ogrod (kwiaty)",
+        "Ogrod (drewno)",
+        "Zwierzeta (domowe)",
+        "Zwierzeta (dzikie)",
+        "Zwierzeta (dzungla)",
+        "Zwierzeta (woda)",
+        "Zwierzeta (pustynia)",
+        "Zwierzeta (las, gory)",
+        "Zwierzeta (powietrze)",
+        "Zwierzeta (gory)",
+        "Zwierzeta (zimowe)",
+        "Bloki (redstone)",
+        "Bloki (zwykle)",
+        "Bloki (mody)",
+        "Bloki (Nether)",
+        "Bloki (End)",
+        "Kraje (Europa)",
+        "Kraje (Afryka)",
+        "Kraje (Azja)",
+        "Kraje (Ameryka Polnocna)",
+        "Kraje (Ameryka Poludniowa)",
+        "Kraje (Australia)",
+        "Ludzie (Muzycy)",
+        "Ludzie (Pracownicy)",
+        "Ludzie (Straznicy)",
+        "Horror",
+        "Kino (wampiry itd.)",
+        "Swieta Bozego Narodzenia",
+        "Wielkanoc",
+        "Halloween",
+        "Nowy rok",
+        "Geometry Dash",
+        "Roblox",
+        "FNAF",
+        "FNF",
+        "Fortnite",
+        "Axolotle",
+        "Kurczaki"
+    ];
 
-            searchInput.value = "";
+    // ==============================
+    // ELEMENTY STRONY
+    // ==============================
 
-            renderProducts();
+    const welcome = document.getElementById("welcome");
+    const categoriesSection = document.getElementById("categories");
+    const enterButton = document.getElementById("enterButton");
+
+    const categoryButtons = document.querySelectorAll(".category-card");
+
+    const categoryTitle = document.getElementById("categoryTitle");
+    const productList = document.getElementById("productList");
+
+    const searchInput = document.getElementById("searchInput");
+
+    const filterButton = document.getElementById("filterButton");
+    const filterPanel = document.getElementById("filterPanel");
+    const subcategoryFilter = document.getElementById("subcategoryFilter");
+
+    const modal = document.getElementById("productModal");
+    const closeModal = document.getElementById("closeModal");
+
+    const modalImage = document.getElementById("modalImage");
+    const modalNumber = document.getElementById("modalNumber");
+    const modalName = document.getElementById("modalName");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalPurchased = document.getElementById("modalPurchased");
+    const modalGifted = document.getElementById("modalGifted");
+
+    let activeCategory = "Glowki";
+
+    // ==============================
+    // WEJSCIE DO SKLEPU
+    // ==============================
+
+    if (enterButton) {
+        enterButton.addEventListener("click", () => {
+            if (welcome) welcome.style.display = "none";
+
+            if (categoriesSection) {
+                categoriesSection.style.display = "flex";
+            }
+
+            showCategory("Glowki");
         });
+    }
 
-        subcategoryList.appendChild(button);
-    });
-}
+    // ==============================
+    // FILTRY
+    // ==============================
 
-// WYBOR KATEGORII
-function showCategory(category) {
-    activeCategory = category;
-    activeSubcategory = null;
+    if (subcategoryFilter) {
+        subcategoryFilter.innerHTML =
+            '<option value="all">Wszystkie kategorie</option>';
+
+        glowCategories.forEach(category => {
+            const option = document.createElement("option");
+
+            option.value = category;
+            option.textContent = category;
+
+            subcategoryFilter.appendChild(option);
+        });
+    }
+
+    if (filterButton && filterPanel) {
+        filterButton.addEventListener("click", () => {
+            filterPanel.hidden = !filterPanel.hidden;
+        });
+    }
+
+    // ==============================
+    // WYBOR KATEGORII
+    // ==============================
 
     categoryButtons.forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.category === category
-        );
+        button.addEventListener("click", () => {
+            const category = button.dataset.category;
+
+            if (!category) return;
+
+            showCategory(category);
+        });
     });
 
-    categoryTitle.textContent = category;
-    searchLabel.textContent = "Szukaj w kategorii: " + category;
+    function showCategory(category) {
+        activeCategory = category;
 
-    searchInput.value = "";
-
-    if (category === "Glowki") {
-        renderSubcategories();
-
-        productList.innerHTML = `
-            <p class="empty-message">
-                Wybierz podkategorie, aby zobaczyc produkty.
-            </p>
-        `;
-    } else {
-        subcategoryList.style.display = "none";
-        subcategoryList.innerHTML = "";
-
-        renderProducts();
-    }
-}
-
-// KLIKANIE GLOWNYCH KATEGORII
-categoryButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        showCategory(button.dataset.category);
-    });
-});
-
-// PRODUKTY
-function renderProducts() {
-    productList.innerHTML = "";
-
-    const searchText = searchInput.value.toLowerCase().trim();
-
-    let filteredProducts = products.filter(product => {
-        if (product.category !== activeCategory) {
-            return false;
+        if (categoryTitle) {
+            categoryTitle.textContent = category;
         }
 
-        if (activeCategory === "Glowki" && activeSubcategory) {
-            if (product.subcategory !== activeSubcategory) {
-                return false;
-            }
+        if (searchInput) {
+            searchInput.value = "";
         }
 
-        if (activeCategory === "Glowki" && !activeSubcategory && !searchText) {
-            return false;
+        if (subcategoryFilter) {
+            subcategoryFilter.value = "all";
         }
 
-        return (
-            product.name.toLowerCase().includes(searchText) ||
-            product.id.toLowerCase().includes(searchText)
-        );
-    });
+        if (filterButton) {
+            filterButton.style.display =
+                category === "Glowki" ? "block" : "none";
+        }
 
-    if (filteredProducts.length === 0) {
-        productList.innerHTML = `
-            <p class="empty-message">
-                Brak produktow w tej podkategorii.
-            </p>
-        `;
-        return;
-    }
+        if (filterPanel) {
+            filterPanel.hidden = true;
+        }
 
-    filteredProducts.forEach(product => {
-        const card = document.createElement("article");
-        card.className = "product-card";
-
-        const image = document.createElement("img");
-        image.src = product.image;
-        image.alt = product.name;
-
-        const name = document.createElement("h3");
-        name.textContent = product.name;
-
-        const price = document.createElement("p");
-        price.textContent = product.price;
-
-        const number = document.createElement("span");
-        number.textContent = product.id;
-
-        const detailsButton = document.createElement("button");
-        detailsButton.type = "button";
-        detailsButton.className = "details-btn";
-        detailsButton.textContent = "SZCZEGOLY";
-
-        detailsButton.addEventListener("click", () => {
-            openProductModal(product);
+        categoryButtons.forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.category === category
+            );
         });
 
-        card.append(image, name, price, number, detailsButton);
-        productList.appendChild(card);
-    });
-}
-
-// WYSZUKIWARKA
-searchInput.addEventListener("input", () => {
-    if (activeCategory === "Glowki" && !activeSubcategory) {
-        if (searchInput.value.trim()) {
-            renderProducts();
-        } else {
-            productList.innerHTML = `
-                <p class="empty-message">
-                    Wybierz podkategorie, aby zobaczyc produkty.
-                </p>
-            `;
-        }
-    } else {
         renderProducts();
     }
-});
 
-// POWROT DO PODKATEGORII
-const backButton = document.createElement("button");
+    // ==============================
+    // WYSWIETLANIE PRODUKTOW
+    // ==============================
 
-backButton.type = "button";
-backButton.className = "back-subcategories";
-backButton.textContent = "← WSZYSTKIE PODKATEGORIE";
-backButton.hidden = true;
+    function renderProducts() {
+        if (!productList) return;
 
-productList.before(backButton);
+        productList.innerHTML = "";
 
-function updateBackButton() {
-    backButton.hidden = !(
-        activeCategory === "Glowki" && activeSubcategory
-    );
-}
+        const search = searchInput
+            ? searchInput.value.toLowerCase().trim()
+            : "";
 
-backButton.addEventListener("click", () => {
-    activeSubcategory = null;
-    searchInput.value = "";
+        const selectedSubcategory = subcategoryFilter
+            ? subcategoryFilter.value
+            : "all";
 
-    categoryTitle.textContent = "Glowki";
-    searchLabel.textContent = "Szukaj w kategorii: Glowki";
+        const filteredProducts = products.filter(product => {
 
-    renderSubcategories();
+            const correctCategory =
+                product.category === activeCategory;
 
-    productList.innerHTML = `
-        <p class="empty-message">
-            Wybierz podkategorie, aby zobaczyc produkty.
-        </p>
-    `;
+            const correctSearch =
+                product.name.toLowerCase().includes(search) ||
+                product.id.toLowerCase().includes(search);
 
-    updateBackButton();
-});
+            const correctSubcategory =
+                activeCategory !== "Glowki" ||
+                selectedSubcategory === "all" ||
+                product.subcategory === selectedSubcategory;
 
-// OKNO SZCZEGOLOW
-function openProductModal(product) {
-    modalImage.src = product.image;
-    modalImage.alt = product.name;
+            return (
+                correctCategory &&
+                correctSearch &&
+                correctSubcategory
+            );
+        });
 
-    modalNumber.textContent = "#" + product.id;
-    modalName.textContent = product.name;
-    modalPrice.textContent = product.price;
-    modalPurchased.textContent = product.purchased;
-    modalGifted.textContent = product.giftedBy;
+        if (filteredProducts.length === 0) {
+            productList.innerHTML = `
+                <p class="no-products">
+                    Nie znaleziono produktow.
+                </p>
+            `;
+            return;
+        }
 
-    productModal.hidden = false;
-    productModal.classList.add("active");
+        filteredProducts.forEach(product => {
+            const card = document.createElement("div");
 
-    document.body.style.overflow = "hidden";
-}
+            card.className = "product-card";
+            card.dataset.subcategory = product.subcategory;
 
-function hideProductModal() {
-    productModal.classList.remove("active");
-    productModal.hidden = true;
+            card.innerHTML = `
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    onerror="this.style.display='none'"
+                >
 
-    document.body.style.overflow = "";
-}
+                <h3>${product.name}</h3>
 
-closeModal.addEventListener("click", hideProductModal);
+                <p>${product.id}</p>
 
-productModal.addEventListener("click", event => {
-    if (event.target === productModal) {
-        hideProductModal();
+                <span>${product.price}</span>
+            `;
+
+            card.addEventListener("click", () => {
+                openProduct(product);
+            });
+
+            productList.appendChild(card);
+        });
     }
-});
 
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !productModal.hidden) {
-        hideProductModal();
+    // ==============================
+    // WYSZUKIWARKA
+    // ==============================
+
+    if (searchInput) {
+        searchInput.addEventListener("input", renderProducts);
     }
+
+    if (subcategoryFilter) {
+        subcategoryFilter.addEventListener(
+            "change",
+            renderProducts
+        );
+    }
+
+    // ==============================
+    // OKNO PRODUKTU
+    // ==============================
+
+    function openProduct(product) {
+        if (!modal) return;
+
+        if (modalImage) {
+            modalImage.src = product.image;
+            modalImage.alt = product.name;
+        }
+
+        if (modalNumber) {
+            modalNumber.textContent = product.id;
+        }
+
+        if (modalName) {
+            modalName.textContent = product.name;
+        }
+
+        if (modalPrice) {
+            modalPrice.textContent = product.price;
+        }
+
+        if (modalPurchased) {
+            modalPurchased.textContent = product.purchased;
+        }
+
+        if (modalGifted) {
+            modalGifted.textContent = product.gifted;
+        }
+
+        modal.style.display = "flex";
+    }
+
+    // ==============================
+    // ZAMYKANIE OKNA
+    // ==============================
+
+    function hideModal() {
+        if (modal) {
+            modal.style.display = "none";
+        }
+    }
+
+    if (closeModal) {
+        closeModal.addEventListener("click", hideModal);
+    }
+
+    if (modal) {
+        modal.addEventListener("click", event => {
+            if (event.target === modal) {
+                hideModal();
+            }
+        });
+    }
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            hideModal();
+        }
+    });
+
+    // ==============================
+    // START
+    // ==============================
+
+    showCategory("Glowki");
+
 });
-
-// AKTUALIZACJA PRZYCISKU POWROTU
-const originalRenderProducts = renderProducts;
-
-renderProducts = function () {
-    originalRenderProducts();
-    updateBackButton();
-};
-
-// START
-showCategory("Glowki");
