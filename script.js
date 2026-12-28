@@ -1,8 +1,10 @@
-// ================================
-// END SHOP - SCRIPT.JS
-// ================================
 
+"use strict";
+
+// ==============================
 // ELEMENTY STRONY
+// ==============================
+
 const welcome = document.getElementById("welcome");
 const enterButton = document.getElementById("enterButton");
 const shop = document.getElementById("categories");
@@ -15,7 +17,6 @@ const filterButton = document.getElementById("filterButton");
 const filterPanel = document.getElementById("filterPanel");
 const subcategoryFilter = document.getElementById("subcategoryFilter");
 
-// MODAL
 const productModal = document.getElementById("productModal");
 const closeModal = document.getElementById("closeModal");
 
@@ -26,10 +27,12 @@ const modalPrice = document.getElementById("modalPrice");
 const modalPurchased = document.getElementById("modalPurchased");
 const modalGifted = document.getElementById("modalGifted");
 
+const premiumBenefits = document.getElementById("premiumBenefits");
 
-// ================================
-// KATEGORIE GLOWEK
-// ================================
+
+// ==============================
+// 45 KATEGORII GLOWEK
+// ==============================
 
 const headCategories = [
     "Alfabety",
@@ -80,9 +83,9 @@ const headCategories = [
 ];
 
 
-// ================================
+// ==============================
 // PRODUKTY
-// ================================
+// ==============================
 
 const products = [
     {
@@ -184,20 +187,30 @@ const products = [
         purchased: 0,
         gifted: "Antek0905",
         image: "blue-bear.webp"
+    },
+    {
+        id: "PREMIUM",
+        name: "PREMIUM",
+        category: "PREMIUM",
+        subcategory: "",
+        price: "250$ / mies.",
+        purchased: 0,
+        gifted: "Brak",
+        image: ""
     }
 ];
 
 
-// ================================
-// AKTUALNA KATEGORIA
-// ================================
+// ==============================
+// STAN KATALOGU
+// ==============================
 
 let currentCategory = "Glowki";
 
 
-// ================================
-// WYPELNIANIE FILTRA
-// ================================
+// ==============================
+// FILTR GLOWEK
+// ==============================
 
 function loadSubcategories() {
     subcategoryFilter.innerHTML = "";
@@ -210,7 +223,6 @@ function loadSubcategories() {
 
     headCategories.forEach(category => {
         const option = document.createElement("option");
-
         option.value = category;
         option.textContent = category;
 
@@ -219,9 +231,9 @@ function loadSubcategories() {
 }
 
 
-// ================================
-// OTWIERANIE SKLEPU
-// ================================
+// ==============================
+// WEJSCIE DO SKLEPU
+// ==============================
 
 enterButton.addEventListener("click", () => {
     welcome.hidden = true;
@@ -231,120 +243,113 @@ enterButton.addEventListener("click", () => {
 });
 
 
-// ================================
+// ==============================
 // ZMIANA KATEGORII
-// ================================
+// ==============================
 
 document.querySelectorAll(".category-card").forEach(button => {
     button.addEventListener("click", () => {
-        const category = button.dataset.category;
-
-        showCategory(category);
+        showCategory(button.dataset.category);
     });
 });
-
 
 function showCategory(category) {
     currentCategory = category;
 
     categoryTitle.textContent = category;
-
     searchInput.value = "";
     subcategoryFilter.value = "all";
+    filterPanel.hidden = true;
 
-    if (category === "Glowki") {
-        filterButton.style.display = "block";
-    } else {
-        filterButton.style.display = "none";
-        filterPanel.hidden = true;
-    }
+    filterButton.hidden = category !== "Glowki";
 
     renderProducts();
 }
 
 
-// ================================
+// ==============================
 // FILTRY
-// ================================
+// ==============================
 
 filterButton.addEventListener("click", () => {
     filterPanel.hidden = !filterPanel.hidden;
 });
 
-subcategoryFilter.addEventListener("change", () => {
-    renderProducts();
-});
+subcategoryFilter.addEventListener("change", renderProducts);
+
+searchInput.addEventListener("input", renderProducts);
 
 
-// ================================
-// WYSZUKIWARKA
-// ================================
-
-searchInput.addEventListener("input", () => {
-    renderProducts();
-});
-
-
-// ================================
-// WYSWIETLANIE PRODUKTOW
-// ================================
+// ==============================
+// RENDEROWANIE PRODUKTOW
+// ==============================
 
 function renderProducts() {
     productList.innerHTML = "";
 
+    let filteredProducts = products.filter(product =>
+        product.category === currentCategory
+    );
+
     const searchText = searchInput.value.toLowerCase().trim();
-    const selectedSubcategory = subcategoryFilter.value;
 
-    let filteredProducts = products.filter(product => {
-        return product.category === currentCategory;
-    });
-
-    if (currentCategory === "Glowki" && selectedSubcategory !== "all") {
-        filteredProducts = filteredProducts.filter(product => {
-            return product.subcategory === selectedSubcategory;
-        });
+    if (currentCategory === "Glowki" && subcategoryFilter.value !== "all") {
+        filteredProducts = filteredProducts.filter(product =>
+            product.subcategory === subcategoryFilter.value
+        );
     }
 
-    if (searchText !== "") {
-        filteredProducts = filteredProducts.filter(product => {
-            return (
-                product.name.toLowerCase().includes(searchText) ||
-                product.id.toLowerCase().includes(searchText)
-            );
-        });
+    if (searchText) {
+        filteredProducts = filteredProducts.filter(product =>
+            product.name.toLowerCase().includes(searchText) ||
+            product.id.toLowerCase().includes(searchText)
+        );
     }
 
     if (filteredProducts.length === 0) {
-        const emptyMessage = document.createElement("p");
-
-        emptyMessage.className = "empty-message";
-        emptyMessage.textContent = "Brak produktow w tej kategorii.";
-
-        productList.appendChild(emptyMessage);
-
+        const message = document.createElement("p");
+        message.className = "empty-message";
+        message.textContent = "Brak produktow w tej kategorii.";
+        productList.appendChild(message);
         return;
     }
 
     filteredProducts.forEach(product => {
-        const card = document.createElement("div");
+        const card = document.createElement("article");
 
-        card.className = "product-card";
+        if (product.category === "PREMIUM") {
+            card.className = "premium-card";
 
-        card.innerHTML = `
-            <img src="${product.image}" alt="${product.name}">
+            card.innerHTML = `
+                <h3>PREMIUM</h3>
+                <div class="premium-price">250$ / mies.</div>
+                <p>Dostep do wyjatkowych przywilejow!</p>
+                <button type="button" class="details-btn">
+                    ZOBACZ PRZYWILEJE
+                </button>
+            `;
+        } else {
+            card.className = "product-card";
 
-            <h3>${product.name}</h3>
+            const img = document.createElement("img");
+            img.src = product.image;
+            img.alt = product.name;
 
-            <p>${product.price}</p>
+            const title = document.createElement("h3");
+            title.textContent = product.name;
 
-            <button class="details-btn">
-                Szczegoly
-            </button>
-        `;
+            const price = document.createElement("p");
+            price.textContent = product.price;
 
-        const detailsButton = card.querySelector(".details-btn");
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "details-btn";
+            button.textContent = "Szczegoly";
 
-        detailsButton.addEventListener("click", () => {
+            card.append(img, title, price, button);
+        }
+
+        card.querySelector("button").addEventListener("click", () => {
             openProduct(product);
         });
 
@@ -353,49 +358,52 @@ function renderProducts() {
 }
 
 
-// ================================
-// OTWIERANIE SZCZEGOLOW PRODUKTU
-// ================================
+// ==============================
+// OKNO SZCZEGOLOW
+// ==============================
 
 function openProduct(product) {
-    modalImage.src = product.image;
-    modalImage.alt = product.name;
-
-    modalNumber.textContent = "#" + product.id;
+    modalNumber.textContent = product.category === "PREMIUM" ? "" : "#" + product.id;
     modalName.textContent = product.name;
-
     modalPrice.textContent = product.price;
     modalPurchased.textContent = product.purchased;
     modalGifted.textContent = product.gifted;
 
+    if (product.category === "PREMIUM") {
+        modalImage.hidden = true;
+        premiumBenefits.hidden = false;
+    } else {
+        modalImage.hidden = false;
+        modalImage.src = product.image;
+        modalImage.alt = product.name;
+        premiumBenefits.hidden = true;
+    }
+
     productModal.hidden = false;
 }
 
-
-// ================================
-// ZAMYKANIE OKNA PRODUKTU
-// ================================
-
-closeModal.addEventListener("click", () => {
+function closeProduct() {
     productModal.hidden = true;
-});
+}
+
+closeModal.addEventListener("click", closeProduct);
 
 productModal.addEventListener("click", event => {
     if (event.target === productModal) {
-        productModal.hidden = true;
+        closeProduct();
     }
 });
 
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
-        productModal.hidden = true;
+        closeProduct();
         filterPanel.hidden = true;
     }
 });
 
 
-// ================================
+// ==============================
 // START
-// ================================
+// ==============================
 
 loadSubcategories();
