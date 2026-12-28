@@ -4,7 +4,6 @@
 :root {
     --purple: #a855f7;
     --light-purple: #d8a7ff;
-    --background: #10091b;
     --panel: rgba(25, 14, 43, 0.94);
 }
 
@@ -23,8 +22,7 @@ body {
     font-family: 'Minecraft', sans-serif;
 }
 
-button,
-input {
+button, input {
     font-family: inherit;
 }
 
@@ -61,7 +59,7 @@ button {
     font-size: 12px;
 }
 
-/* STRONA POWITALNA */
+/* POWITANIE */
 
 .hero {
     min-height: calc(100vh - 75px);
@@ -116,7 +114,7 @@ button {
     box-shadow: 0 0 30px var(--purple);
 }
 
-/* UKLAD SKLEPU */
+/* UKLAD KATALOGU */
 
 .shop-layout {
     display: grid;
@@ -172,7 +170,7 @@ button {
 .figures { background: #087c91; }
 .furniture { background: #7136a0; }
 
-/* OSOBNY GUZIK PREMIUM */
+/* PREMIUM OSOBNO POD SIDEBARem */
 
 .premium-button {
     grid-area: premium;
@@ -184,24 +182,20 @@ button {
     background: linear-gradient(135deg, #7136a0, #a855f7);
     border: 2px solid #d8a7ff;
     border-radius: 13px;
-    box-shadow:
-        0 0 12px #a855f7,
-        0 0 25px rgba(168, 85, 247, .55),
-        inset 0 0 15px rgba(255,255,255,.1);
+    box-shadow: 0 0 12px #a855f7, 0 0 25px rgba(168, 85, 247, .55);
     transition: .2s;
 }
 
 .premium-button:hover {
     transform: translateY(-3px);
-    box-shadow:
-        0 0 20px #a855f7,
-        0 0 40px rgba(168, 85, 247, .7);
+    box-shadow: 0 0 20px #a855f7, 0 0 40px rgba(168, 85, 247, .7);
 }
 
-/* ZAWARTOSC */
+/* KATALOG */
 
 .shop-content {
     grid-area: content;
+    display: block;
     min-width: 0;
     padding: 25px;
     background: rgba(18, 9, 31, .88);
@@ -326,7 +320,7 @@ button {
     background: #7136a0;
 }
 
-/* PRODUKTY */
+/* KARTY */
 
 .product-grid {
     display: grid;
