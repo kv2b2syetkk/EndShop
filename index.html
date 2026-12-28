@@ -25,78 +25,30 @@
     </div>
 </section>
 
-<main class="shop-layout" id="categories" hidden>
+<main class="shop-layout" id="shop" hidden>
 
     <aside class="sidebar">
         <h2>Kategorie</h2>
 
         <button class="category-card heads active" data-category="Glowki">Glowki</button>
         <button class="category-card banners" data-category="Bannery">Bannery</button>
-        <button class="category-card maparts" data-category="Map-Arty">Map-Arty</button>
+        <button class="category-card maps" data-category="Map-Arty">Map-Arty</button>
         <button class="category-card packages" data-category="Pakiety">Pakiety</button>
         <button class="category-card costumes" data-category="Kostiumy">Kostiumy</button>
         <button class="category-card figures" data-category="Figurki">Figurki</button>
         <button class="category-card furniture" data-category="Meble">Meble</button>
     </aside>
 
+    <button class="premium-button" id="premiumButton">PREMIUM</button>
+
     <section class="shop-content">
 
         <div class="section-heading">
-            <div>
-                <p class="eyebrow">KATALOG AXELCRAFT</p>
-                <h1 id="categoryTitle">Glowki</h1>
-                <p class="shop-subtitle" id="categoryDescription">
-                    Przegladaj dostepne glowki.
-                </p>
-            </div>
-        </div>
-
-        <div class="premium-area">
-            <button class="premium-banner" id="premiumButton">
-                <span class="premium-label">EXCLUSIVE ACCESS</span>
-                <span class="premium-title">PREMIUM</span>
-                <span class="premium-price">250$ / mies.</span>
-                <span class="premium-description">
-                    Odkryj wszystkie przywileje PREMIUM!
-                </span>
-                <span class="premium-cta">ZOBACZ PRZYWILEJE ↓</span>
-            </button>
-
-            <div class="premium-details" id="premiumDetails" hidden>
-                <h2>PRZYWILEJE PREMIUM</h2>
-
-                <div class="premium-benefit">
-                    <span>01</span>
-                    Dostep do strefy PREMIUM (wiecej glowek, bannerow i figurek).
-                </div>
-
-                <div class="premium-benefit">
-                    <span>02</span>
-                    Znizka na Glowki (-20%).
-                </div>
-
-                <div class="premium-benefit">
-                    <span>03</span>
-                    Znizka na Bannery (-20%).
-                </div>
-
-                <div class="premium-benefit">
-                    <span>04</span>
-                    Mozliwosc otworzenia wlasnego mini stoiska (24 przedmioty zamiast 12).
-                </div>
-
-                <div class="premium-benefit">
-                    <span>05</span>
-                    Darmowa figurka.
-                </div>
-
-                <div class="premium-benefit">
-                    <span>06</span>
-                    Specjalny Pakiet PREMIUM.
-                </div>
-
-                <p class="premium-extra">I wiele wiecej!</p>
-            </div>
+            <p class="eyebrow">KATALOG AXELCRAFT</p>
+            <h1 id="categoryTitle">Glowki</h1>
+            <p class="shop-subtitle" id="categoryDescription">
+                Przegladaj dostepne glowki.
+            </p>
         </div>
 
         <div class="search-tools">
@@ -113,14 +65,10 @@
             </div>
 
             <div class="filter-container">
-                <button id="filterButton" class="filter-button">
-                    ☰ Filtry
-                </button>
+                <button id="filterButton" class="filter-button">Filtry</button>
 
                 <div class="filter-panel" id="filterPanel" hidden>
-                    <button class="filter-option active" data-filter="Wszystkie">
-                        Wszystkie
-                    </button>
+                    <button class="filter-option active" data-filter="Wszystkie">Wszystkie</button>
                     <button class="filter-option" data-filter="Alfabety">Alfabety</button>
                     <button class="filter-option" data-filter="Cyfry">Cyfry</button>
                     <button class="filter-option" data-filter="Inne znaki">Inne znaki</button>
@@ -179,9 +127,57 @@
     </section>
 </main>
 
+<!-- OKNO PREMIUM -->
+
+<div class="modal" id="premiumModal" hidden>
+    <div class="premium-modal-content">
+        <button class="close-modal" id="closePremium">X</button>
+
+        <p class="premium-small-title">OFERTA SPECJALNA</p>
+        <h2>PREMIUM</h2>
+        <p class="premium-modal-price">250$ / mies.</p>
+
+        <div class="premium-benefits">
+            <div class="premium-benefit">
+                <span>01</span>
+                <p>Dostep do strefy PREMIUM (wiecej glowek, bannerow i figurek).</p>
+            </div>
+
+            <div class="premium-benefit">
+                <span>02</span>
+                <p>Znizka na Glowki (-20%).</p>
+            </div>
+
+            <div class="premium-benefit">
+                <span>03</span>
+                <p>Znizka na Bannery (-20%).</p>
+            </div>
+
+            <div class="premium-benefit">
+                <span>04</span>
+                <p>Mozliwosc otworzenia wlasnego mini stoiska (24 przedmioty zamiast 12).</p>
+            </div>
+
+            <div class="premium-benefit">
+                <span>05</span>
+                <p>Darmowa figurka.</p>
+            </div>
+
+            <div class="premium-benefit">
+                <span>06</span>
+                <p>Specjalny Pakiet PREMIUM.</p>
+            </div>
+        </div>
+
+        <p class="premium-extra">I wiele wiecej!</p>
+    </div>
+</div>
+
+<!-- OKNO PRODUKTU -->
+
 <div class="modal" id="productModal" hidden>
     <div class="modal-content">
-        <button class="close-modal" id="closeModal">✕</button>
+        <button class="close-modal" id="closeModal">X</button>
 
         <div class="modal-image-area">
             <img id="modalImage" src="" alt="">
@@ -215,11 +211,6 @@
         </div>
     </div>
 </div>
-
-<footer>
-    <p>ENDSHOP | AXELCRAFT.PL</p>
-    <span>© 2026 EndShop</span>
-</footer>
 
 <script src="script.js"></script>
 </body>
