@@ -1,9 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ==============================
     // PRODUKTY
-    // ==============================
 
     const products = [
         {
@@ -108,11 +106,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     ];
 
-    // ==============================
-    // PODKATEGORIE GLOWEK
-    // ==============================
+    // 45 PODKATEGORII
 
-    const glowCategories = [
+    const subcategories = [
         "Alfabety",
         "Cyfry",
         "Inne znaki",
@@ -160,12 +156,10 @@ document.addEventListener("DOMContentLoaded", () => {
         "Kurczaki"
     ];
 
-    // ==============================
-    // ELEMENTY STRONY
-    // ==============================
+    // ELEMENTY HTML
 
     const welcome = document.getElementById("welcome");
-    const categoriesSection = document.getElementById("categories");
+    const shop = document.getElementById("categories");
     const enterButton = document.getElementById("enterButton");
 
     const categoryButtons = document.querySelectorAll(".category-card");
@@ -191,83 +185,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let activeCategory = "Glowki";
 
-    // ==============================
-    // WEJSCIE DO SKLEPU
-    // ==============================
+    // OTWIERANIE SKLEPU
 
-    if (enterButton) {
-        enterButton.addEventListener("click", () => {
-            if (welcome) welcome.style.display = "none";
+    enterButton.addEventListener("click", () => {
+        welcome.hidden = true;
+        shop.hidden = false;
+        showCategory("Glowki");
+    });
 
-            if (categoriesSection) {
-                categoriesSection.style.display = "flex";
-            }
+    // UZUPELNIANIE LISTY FILTROW
 
-            showCategory("Glowki");
-        });
-    }
+    subcategories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        subcategoryFilter.appendChild(option);
+    });
 
-    // ==============================
-    // FILTRY
-    // ==============================
+    // OTWIERANIE FILTROW
 
-    if (subcategoryFilter) {
-        subcategoryFilter.innerHTML =
-            '<option value="all">Wszystkie kategorie</option>';
+    filterButton.addEventListener("click", () => {
+        filterPanel.hidden = !filterPanel.hidden;
+    });
 
-        glowCategories.forEach(category => {
-            const option = document.createElement("option");
-
-            option.value = category;
-            option.textContent = category;
-
-            subcategoryFilter.appendChild(option);
-        });
-    }
-
-    if (filterButton && filterPanel) {
-        filterButton.addEventListener("click", () => {
-            filterPanel.hidden = !filterPanel.hidden;
-        });
-    }
-
-    // ==============================
-    // WYBOR KATEGORII
-    // ==============================
+    // ZMIANA KATEGORII
 
     categoryButtons.forEach(button => {
         button.addEventListener("click", () => {
-            const category = button.dataset.category;
-
-            if (!category) return;
-
-            showCategory(category);
+            showCategory(button.dataset.category);
         });
     });
 
     function showCategory(category) {
         activeCategory = category;
 
-        if (categoryTitle) {
-            categoryTitle.textContent = category;
-        }
+        categoryTitle.textContent = category;
 
-        if (searchInput) {
-            searchInput.value = "";
-        }
+        searchInput.value = "";
+        subcategoryFilter.value = "all";
 
-        if (subcategoryFilter) {
-            subcategoryFilter.value = "all";
-        }
-
-        if (filterButton) {
-            filterButton.style.display =
-                category === "Glowki" ? "block" : "none";
-        }
-
-        if (filterPanel) {
-            filterPanel.hidden = true;
-        }
+        filterButton.hidden = category !== "Glowki";
+        filterPanel.hidden = true;
 
         categoryButtons.forEach(button => {
             button.classList.toggle(
@@ -279,152 +237,122 @@ document.addEventListener("DOMContentLoaded", () => {
         renderProducts();
     }
 
-    // ==============================
     // WYSWIETLANIE PRODUKTOW
-    // ==============================
 
     function renderProducts() {
-        if (!productList) return;
-
         productList.innerHTML = "";
 
-        const search = searchInput
-            ? searchInput.value.toLowerCase().trim()
-            : "";
+        const search = searchInput.value.toLowerCase().trim();
+        const selectedSubcategory = subcategoryFilter.value;
 
-        const selectedSubcategory = subcategoryFilter
-            ? subcategoryFilter.value
-            : "all";
-
-        const filteredProducts = products.filter(product => {
-
-            const correctCategory =
+        const filtered = products.filter(product => {
+            const matchesCategory =
                 product.category === activeCategory;
 
-            const correctSearch =
+            const matchesSearch =
                 product.name.toLowerCase().includes(search) ||
                 product.id.toLowerCase().includes(search);
 
-            const correctSubcategory =
+            const matchesSubcategory =
                 activeCategory !== "Glowki" ||
                 selectedSubcategory === "all" ||
                 product.subcategory === selectedSubcategory;
 
-            return (
-                correctCategory &&
-                correctSearch &&
-                correctSubcategory
-            );
+            return matchesCategory &&
+                matchesSearch &&
+                matchesSubcategory;
         });
 
-        if (filteredProducts.length === 0) {
-            productList.innerHTML = `
-                <p class="no-products">
-                    Nie znaleziono produktow.
-                </p>
-            `;
+        if (filtered.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "empty-message";
+            empty.textContent = "Nie znaleziono produktow.";
+            productList.appendChild(empty);
             return;
         }
 
-        filteredProducts.forEach(product => {
-            const card = document.createElement("div");
-
+        filtered.forEach(product => {
+            const card = document.createElement("article");
             card.className = "product-card";
             card.dataset.subcategory = product.subcategory;
 
-            card.innerHTML = `
-                <img
-                    src="${product.image}"
-                    alt="${product.name}"
-                    onerror="this.style.display='none'"
-                >
+            const image = document.createElement("img");
+            image.src = product.image;
+            image.alt = product.name;
 
-                <h3>${product.name}</h3>
+            image.onerror = () => {
+                image.style.display = "none";
+            };
 
-                <p>${product.id}</p>
+            const name = document.createElement("h3");
+            name.textContent = product.name;
 
-                <span>${product.price}</span>
-            `;
+            const number = document.createElement("p");
+            number.textContent = product.id;
+
+            const price = document.createElement("span");
+            price.textContent = product.price;
+
+            const detailsButton = document.createElement("button");
+            detailsButton.className = "details-btn";
+            detailsButton.textContent = "Zobacz szczegoly";
+
+            detailsButton.addEventListener("click", () => {
+                openProduct(product);
+            });
 
             card.addEventListener("click", () => {
                 openProduct(product);
             });
 
+            card.append(
+                image,
+                name,
+                number,
+                price,
+                detailsButton
+            );
+
             productList.appendChild(card);
         });
     }
 
-    // ==============================
     // WYSZUKIWARKA
-    // ==============================
 
-    if (searchInput) {
-        searchInput.addEventListener("input", renderProducts);
-    }
+    searchInput.addEventListener("input", renderProducts);
 
-    if (subcategoryFilter) {
-        subcategoryFilter.addEventListener(
-            "change",
-            renderProducts
-        );
-    }
+    // FILTROWANIE PODKATEGORII
 
-    // ==============================
-    // OKNO PRODUKTU
-    // ==============================
+    subcategoryFilter.addEventListener("change", renderProducts);
+
+    // SZCZEGOLY PRODUKTU
 
     function openProduct(product) {
-        if (!modal) return;
+        modalImage.src = product.image;
+        modalImage.alt = product.name;
 
-        if (modalImage) {
-            modalImage.src = product.image;
-            modalImage.alt = product.name;
-        }
+        modalNumber.textContent = product.id;
+        modalName.textContent = product.name;
+        modalPrice.textContent = product.price;
+        modalPurchased.textContent = product.purchased;
+        modalGifted.textContent = product.gifted;
 
-        if (modalNumber) {
-            modalNumber.textContent = product.id;
-        }
-
-        if (modalName) {
-            modalName.textContent = product.name;
-        }
-
-        if (modalPrice) {
-            modalPrice.textContent = product.price;
-        }
-
-        if (modalPurchased) {
-            modalPurchased.textContent = product.purchased;
-        }
-
-        if (modalGifted) {
-            modalGifted.textContent = product.gifted;
-        }
-
-        modal.style.display = "flex";
+        modal.hidden = false;
     }
 
-    // ==============================
     // ZAMYKANIE OKNA
-    // ==============================
 
     function hideModal() {
-        if (modal) {
-            modal.style.display = "none";
+        modal.hidden = true;
+    }
+
+    closeModal.addEventListener("click", hideModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            hideModal();
         }
-    }
-
-    if (closeModal) {
-        closeModal.addEventListener("click", hideModal);
-    }
-
-    if (modal) {
-        modal.addEventListener("click", event => {
-            if (event.target === modal) {
-                hideModal();
-            }
-        });
-    }
+    });
 
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") {
@@ -432,9 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // ==============================
     // START
-    // ==============================
 
     showCategory("Glowki");
 
