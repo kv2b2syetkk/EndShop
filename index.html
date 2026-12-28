@@ -4,189 +4,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>EndShop | AxelCraft.pl</title>
-
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
 </head>
 
 <body>
 
+    <header class="topbar">
+        <a href="#" class="logo">END<span>SHOP</span></a>
+        <div class="server">AxelCraft.pl</div>
+    </header>
+
     <!-- STRONA POWITALNA -->
 
-    <section id="welcome" class="welcome">
-        <div class="welcome-content">
-            <h1>ENDSHOP</h1>
-            <p>Katalog przedmiotow AxelCraft.pl</p>
-
-            <button id="enterButton">
-                WEJDZ DO SKLEPU
-            </button>
+    <section class="hero" id="welcome">
+        <div class="welcome">
+            <p class="eyebrow">AXELCRAFT.PL</p>
+            <h1>WITAJ W <span>ENDSHOP</span></h1>
+            <p class="description">
+                Katalog przedmiotow serwera AxelCraft.pl
+            </p>
+            <button id="enterButton">WEJDZ DO SKLEPU</button>
         </div>
     </section>
 
+    <!-- SKLEP -->
 
-    <!-- GLOWNA STRONA -->
-
-    <section id="categories" class="categories" style="display: none;">
-
-        <!-- MENU BOCZNE -->
+    <main class="shop-layout" id="categories" hidden>
 
         <aside class="sidebar">
+            <h2>KATEGORIE</h2>
 
-            <div class="logo">
-                <h2>ENDSHOP</h2>
-            </div>
-
-            <button class="category-card" data-category="Glowki">
-                Glowki
-            </button>
-
-            <button class="category-card" data-category="Bannery">
-                Bannery
-            </button>
-
-            <button class="category-card" data-category="Map-Arty">
-                Map-Arty
-            </button>
-
-            <button class="category-card" data-category="Pakiety">
-                Pakiety
-            </button>
-
-            <button class="category-card" data-category="Kostiumy">
-                Kostiumy
-            </button>
-
-            <button class="category-card" data-category="Figurki">
-                Figurki
-            </button>
-
-            <button class="category-card" data-category="Meble">
-                Meble
-            </button>
-
-            <div class="sidebar-footer">
-                AxelCraft.pl
-            </div>
-
+            <button class="category-card heads" data-category="Glowki">Glowki</button>
+            <button class="category-card banners" data-category="Bannery">Bannery</button>
+            <button class="category-card maps" data-category="Map-Arty">Map-Arty</button>
+            <button class="category-card packs" data-category="Pakiety">Pakiety</button>
+            <button class="category-card costumes" data-category="Kostiumy">Kostiumy</button>
+            <button class="category-card figures" data-category="Figurki">Figurki</button>
+            <button class="category-card furniture" data-category="Meble">Meble</button>
         </aside>
 
+        <section class="shop-content">
 
-        <!-- ZAWARTOSC SKLEPU -->
-
-        <main class="shop-content">
-
-            <header class="shop-header">
+            <div class="section-heading">
                 <h1 id="categoryTitle">Glowki</h1>
-                <p>Katalog przedmiotow EndShop</p>
-            </header>
-
-
-            <!-- WYSZUKIWARKA I FILTRY -->
-
-            <div class="search-row">
-
-                <div class="search-box">
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Szukaj..."
-                        autocomplete="off"
-                    >
-                </div>
-
-                <button
-                    id="filterButton"
-                    class="filter-button"
-                    type="button"
-                >
-                    Filtry
-                </button>
-
+                <p class="shop-subtitle">
+                    Przegladaj dostepne przedmioty
+                </p>
             </div>
 
+            <!-- WYSZUKIWARKA + FILTRY -->
 
-            <!-- ROZWIJANE FILTRY -->
+            <div class="search-container">
 
-            <div id="filterPanel" class="filter-panel" hidden>
-
-                <label for="subcategoryFilter">
-                    Kategorie glowek:
+                <label class="search-label">
+                    Szukaj w katalogu
                 </label>
 
-                <select id="subcategoryFilter">
-                    <option value="all">
-                        Wszystkie kategorie
-                    </option>
-                </select>
+                <div class="search-row">
+
+                    <div class="search-box">
+                        <span class="search-icon">⌕</span>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Wpisz nazwe przedmiotu..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <button
+                        id="filterButton"
+                        class="filter-button"
+                        type="button"
+                    >
+                        Filtry
+                    </button>
+
+                </div>
+
+                <div id="filterPanel" class="filter-panel" hidden>
+
+                    <label for="subcategoryFilter">
+                        Kategorie glowek:
+                    </label>
+
+                    <select id="subcategoryFilter">
+                        <option value="all">Wszystkie kategorie</option>
+                    </select>
+
+                </div>
 
             </div>
-
 
             <!-- PRODUKTY -->
 
-            <div id="productList" class="product-list">
+            <div class="product-grid" id="productList"></div>
 
-            </div>
+        </section>
 
-        </main>
+    </main>
 
-    </section>
+    <!-- OKNO PRODUKTU -->
 
-
-    <!-- OKNO SZCZEGOLOW PRODUKTU -->
-
-    <div id="productModal" class="modal" style="display: none;">
+    <div class="modal" id="productModal" hidden>
 
         <div class="modal-content">
 
             <button
-                id="closeModal"
                 class="close-modal"
+                id="closeModal"
                 type="button"
             >
                 &times;
             </button>
 
-            <div class="modal-image-container">
-
-                <img
-                    id="modalImage"
-                    src=""
-                    alt="Produkt"
-                >
-
+            <div class="modal-image-area">
+                <img id="modalImage" src="" alt="Produkt">
             </div>
-
 
             <div class="modal-information">
 
-                <span id="modalNumber" class="modal-number">
-                    001
-                </span>
+                <div class="modal-number" id="modalNumber"></div>
 
-                <h2 id="modalName">
-                    Nazwa produktu
-                </h2>
+                <h2 id="modalName"></h2>
 
+                <div class="details">
 
-                <div class="product-information">
-
-                    <div class="information-row">
+                    <div class="detail-row">
                         <span>Cena:</span>
-                        <strong id="modalPrice">5$</strong>
+                        <strong id="modalPrice"></strong>
                     </div>
 
-                    <div class="information-row">
+                    <div class="detail-row">
                         <span>Laczna ilosc kupien:</span>
-                        <strong id="modalPurchased">0</strong>
+                        <strong id="modalPurchased"></strong>
                     </div>
 
-                    <div class="information-row">
+                    <div class="detail-row">
                         <span>Podarowane przez:</span>
-                        <strong id="modalGifted">Brak</strong>
+                        <strong id="modalGifted"></strong>
                     </div>
 
                 </div>
@@ -197,8 +154,9 @@
 
     </div>
 
-
-    <!-- JAVASCRIPT -->
+    <footer>
+        END<span>SHOP</span> | AxelCraft.pl
+    </footer>
 
     <script src="script.js"></script>
 
