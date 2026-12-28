@@ -174,21 +174,23 @@ button {
 
 .premium-button {
     grid-area: premium;
-    width: 100%;
-    min-height: 95px;
-    padding: 20px;
+    width: 75%;
+    min-height: 65px;
+    justify-self: center;
+    align-self: start;
+    padding: 14px;
     color: white;
-    font-size: 22px;
+    font-size: 17px;
     background: linear-gradient(135deg, #7136a0, #a855f7);
     border: 2px solid #d8a7ff;
-    border-radius: 13px;
-    box-shadow: 0 0 12px #a855f7, 0 0 25px rgba(168, 85, 247, .55);
+    border-radius: 11px;
+    box-shadow: 0 0 12px #a855f7;
     transition: .2s;
 }
 
 .premium-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 0 20px #a855f7, 0 0 40px rgba(168, 85, 247, .7);
+    box-shadow: 0 0 22px #a855f7;
 }
 
 /* KATALOG */
