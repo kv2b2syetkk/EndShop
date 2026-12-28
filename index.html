@@ -10,54 +10,85 @@
 
 <body>
 
+    <!-- GORNY PASEK -->
     <header class="topbar">
         <a href="#" class="logo">END<span>SHOP</span></a>
         <div class="server">AxelCraft.pl</div>
     </header>
 
-    <!-- STRONA POWITALNA -->
 
+    <!-- EKRAN POWITALNY -->
     <section class="hero" id="welcome">
         <div class="welcome">
             <p class="eyebrow">AXELCRAFT.PL</p>
-            <h1>WITAJ W <span>ENDSHOP</span></h1>
+            <h1>Witaj w <span>EndShop</span></h1>
             <p class="description">
-                Katalog przedmiotow serwera AxelCraft.pl
+                Oficjalny katalog przedmiotow dostepnych na Twojej dzialce.
             </p>
-            <button id="enterButton">WEJDZ DO SKLEPU</button>
+
+            <button id="enterButton">
+                WEJDZ DO SKLEPU
+            </button>
         </div>
     </section>
 
-    <!-- SKLEP -->
 
+    <!-- KATALOG -->
     <main class="shop-layout" id="categories" hidden>
 
+        <!-- MENU KATEGORII -->
         <aside class="sidebar">
             <h2>KATEGORIE</h2>
 
-            <button class="category-card heads" data-category="Glowki">Glowki</button>
-            <button class="category-card banners" data-category="Bannery">Bannery</button>
-            <button class="category-card maps" data-category="Map-Arty">Map-Arty</button>
-            <button class="category-card packs" data-category="Pakiety">Pakiety</button>
-            <button class="category-card costumes" data-category="Kostiumy">Kostiumy</button>
-            <button class="category-card figures" data-category="Figurki">Figurki</button>
-            <button class="category-card furniture" data-category="Meble">Meble</button>
+            <button class="category-card heads" data-category="Glowki">
+                Glowki
+            </button>
+
+            <button class="category-card banners" data-category="Bannery">
+                Bannery
+            </button>
+
+            <button class="category-card maps" data-category="Map-Arty">
+                Map-Arty
+            </button>
+
+            <button class="category-card packs" data-category="Pakiety">
+                Pakiety
+            </button>
+
+            <button class="category-card costumes" data-category="Kostiumy">
+                Kostiumy
+            </button>
+
+            <button class="category-card figures" data-category="Figurki">
+                Figurki
+            </button>
+
+            <button class="category-card furniture" data-category="Meble">
+                Meble
+            </button>
+
+            <button class="category-card premium" data-category="PREMIUM">
+                PREMIUM
+            </button>
         </aside>
 
+
+        <!-- ZAWARTOSC KATALOGU -->
         <section class="shop-content">
 
             <div class="section-heading">
                 <h1 id="categoryTitle">Glowki</h1>
                 <p class="shop-subtitle">
-                    Przegladaj dostepne przedmioty
+                    Przegladaj dostepne produkty.
                 </p>
             </div>
 
-            <!-- WYSZUKIWARKA + FILTRY -->
 
+            <!-- WYSZUKIWARKA I FILTRY -->
             <div class="search-container">
 
-                <label class="search-label">
+                <label class="search-label" for="searchInput">
                     Szukaj w katalogu
                 </label>
 
@@ -65,23 +96,20 @@
 
                     <div class="search-box">
                         <span class="search-icon">⌕</span>
+
                         <input
                             type="text"
                             id="searchInput"
-                            placeholder="Wpisz nazwe przedmiotu..."
-                            autocomplete="off"
+                            placeholder="Wpisz nazwe produktu..."
                         >
                     </div>
 
-                    <button
-                        id="filterButton"
-                        class="filter-button"
-                        type="button"
-                    >
+                    <button id="filterButton" class="filter-button">
                         Filtry
                     </button>
 
                 </div>
+
 
                 <div id="filterPanel" class="filter-panel" hidden>
 
@@ -90,32 +118,30 @@
                     </label>
 
                     <select id="subcategoryFilter">
-                        <option value="all">Wszystkie kategorie</option>
+                        <option value="all">
+                            Wszystkie kategorie
+                        </option>
                     </select>
 
                 </div>
 
             </div>
 
-            <!-- PRODUKTY -->
 
+            <!-- PRODUKTY -->
             <div class="product-grid" id="productList"></div>
 
         </section>
 
     </main>
 
-    <!-- OKNO PRODUKTU -->
 
+    <!-- OKNO SZCZEGOLOW PRODUKTU -->
     <div class="modal" id="productModal" hidden>
 
         <div class="modal-content">
 
-            <button
-                class="close-modal"
-                id="closeModal"
-                type="button"
-            >
+            <button id="closeModal" class="close-modal">
                 &times;
             </button>
 
@@ -123,12 +149,15 @@
                 <img id="modalImage" src="" alt="Produkt">
             </div>
 
+
             <div class="modal-information">
 
-                <div class="modal-number" id="modalNumber"></div>
+                <div id="modalNumber" class="modal-number"></div>
 
                 <h2 id="modalName"></h2>
 
+
+                <!-- PODSTAWOWE INFORMACJE -->
                 <div class="details">
 
                     <div class="detail-row">
@@ -148,16 +177,60 @@
 
                 </div>
 
+
+                <!-- BONUSY PREMIUM -->
+                <div class="premium-benefits" id="premiumBenefits" hidden>
+
+                    <h3>PRZYWILEJE PREMIUM</h3>
+
+                    <ol>
+                        <li>
+                            Dostep do strefy PREMIUM
+                            (wiecej glowek, bannerow i figurek).
+                        </li>
+
+                        <li>
+                            Znizka na Glowki (-20%).
+                        </li>
+
+                        <li>
+                            Znizka na Bannery (-20%).
+                        </li>
+
+                        <li>
+                            Mozliwosc otworzenia wlasnego mini stoiska
+                            (24 przedmioty zamiast 12).
+                        </li>
+
+                        <li>
+                            Darmowa figurka.
+                        </li>
+
+                        <li>
+                            Specjalny Pakiet PREMIUM.
+                        </li>
+                    </ol>
+
+                    <p class="premium-extra">
+                        I wiele wiecej!
+                    </p>
+
+                </div>
+
             </div>
 
         </div>
 
     </div>
 
+
+    <!-- STOPKA -->
     <footer>
         END<span>SHOP</span> | AxelCraft.pl
     </footer>
 
+
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
