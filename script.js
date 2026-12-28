@@ -136,7 +136,7 @@ const modalGifted = document.getElementById("modalGifted");
 const modalCategory = document.getElementById("modalCategory");
 
 
-// WEJSCIE DO SKLEPU
+// WEJSCIE DO KATALOGU
 
 enterButton.addEventListener("click", () => {
     welcome.hidden = true;
@@ -145,7 +145,7 @@ enterButton.addEventListener("click", () => {
 });
 
 
-// ZMIANA KATEGORII
+// KATEGORIE
 
 document.querySelectorAll(".category-card").forEach(button => {
     button.addEventListener("click", () => {
@@ -202,7 +202,7 @@ document.querySelectorAll(".filter-option").forEach(button => {
 });
 
 
-// WYSWIETLANIE PRODUKTOW
+// RENDEROWANIE KATALOGU
 
 function renderProducts() {
     const searchText = searchInput.value.toLowerCase().trim();
@@ -264,7 +264,7 @@ function renderProducts() {
 }
 
 
-// OKNO PRODUKTU
+// SZCZEGOLY PRODUKTU
 
 function openProduct(product) {
     modalImage.src = product.image;
@@ -291,7 +291,7 @@ productModal.addEventListener("click", event => {
 });
 
 
-// OKNO PREMIUM
+// PREMIUM
 
 premiumButton.addEventListener("click", () => {
     premiumModal.hidden = false;
@@ -308,7 +308,7 @@ premiumModal.addEventListener("click", event => {
 });
 
 
-// ZAMYKANIE OKIEN KLAWISZEM ESCAPE
+// ESC
 
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
