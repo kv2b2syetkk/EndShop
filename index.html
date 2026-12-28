@@ -18,9 +18,7 @@
     <div class="hero-content">
         <p class="eyebrow">AXELCRAFT.PL</p>
         <h1>Witaj w <span>EndShop</span></h1>
-        <p class="description">
-            Odkryj katalog przedmiotow dostepnych na naszym serwerze.
-        </p>
+        <p class="description">Odkryj katalog przedmiotow dostepnych na naszym serwerze.</p>
         <button id="enterButton">WEJDZ DO SKLEPU</button>
     </div>
 </section>
@@ -46,9 +44,7 @@
         <div class="section-heading">
             <p class="eyebrow">KATALOG AXELCRAFT</p>
             <h1 id="categoryTitle">Glowki</h1>
-            <p class="shop-subtitle" id="categoryDescription">
-                Przegladaj dostepne glowki.
-            </p>
+            <p class="shop-subtitle" id="categoryDescription">Przegladaj dostepne glowki.</p>
         </div>
 
         <div class="search-tools">
@@ -56,11 +52,7 @@
                 <label class="search-label" for="searchInput">Szukaj przedmiotu</label>
                 <div class="search-box">
                     <span class="search-icon">⌕</span>
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Wpisz nazwe lub numer..."
-                    >
+                    <input type="text" id="searchInput" placeholder="Wpisz nazwe lub numer...">
                 </div>
             </div>
 
@@ -120,53 +112,25 @@
 
         <div class="product-grid" id="productList"></div>
 
-        <p class="empty-message" id="emptyMessage" hidden>
-            Nie znaleziono zadnych przedmiotow.
-        </p>
-
+        <p class="empty-message" id="emptyMessage" hidden>Nie znaleziono zadnych przedmiotow.</p>
     </section>
 </main>
 
 <!-- OKNO PREMIUM -->
-
 <div class="modal" id="premiumModal" hidden>
     <div class="premium-modal-content">
         <button class="close-modal" id="closePremium">X</button>
-
         <p class="premium-small-title">OFERTA SPECJALNA</p>
         <h2>PREMIUM</h2>
         <p class="premium-modal-price">250$ / mies.</p>
 
         <div class="premium-benefits">
-            <div class="premium-benefit">
-                <span>01</span>
-                <p>Dostep do strefy PREMIUM (wiecej glowek, bannerow i figurek).</p>
-            </div>
-
-            <div class="premium-benefit">
-                <span>02</span>
-                <p>Znizka na Glowki (-20%).</p>
-            </div>
-
-            <div class="premium-benefit">
-                <span>03</span>
-                <p>Znizka na Bannery (-20%).</p>
-            </div>
-
-            <div class="premium-benefit">
-                <span>04</span>
-                <p>Mozliwosc otworzenia wlasnego mini stoiska (24 przedmioty zamiast 12).</p>
-            </div>
-
-            <div class="premium-benefit">
-                <span>05</span>
-                <p>Darmowa figurka.</p>
-            </div>
-
-            <div class="premium-benefit">
-                <span>06</span>
-                <p>Specjalny Pakiet PREMIUM.</p>
-            </div>
+            <div class="premium-benefit"><span>01</span><p>Dostep do strefy PREMIUM (wiecej glowek, bannerow i figurek).</p></div>
+            <div class="premium-benefit"><span>02</span><p>Znizka na Glowki (-20%).</p></div>
+            <div class="premium-benefit"><span>03</span><p>Znizka na Bannery (-20%).</p></div>
+            <div class="premium-benefit"><span>04</span><p>Mozliwosc otworzenia wlasnego mini stoiska (24 przedmioty zamiast 12).</p></div>
+            <div class="premium-benefit"><span>05</span><p>Darmowa figurka.</p></div>
+            <div class="premium-benefit"><span>06</span><p>Specjalny Pakiet PREMIUM.</p></div>
         </div>
 
         <p class="premium-extra">I wiele wiecej!</p>
@@ -174,7 +138,6 @@
 </div>
 
 <!-- OKNO PRODUKTU -->
-
 <div class="modal" id="productModal" hidden>
     <div class="modal-content">
         <button class="close-modal" id="closeModal">X</button>
@@ -188,25 +151,10 @@
             <h2 id="modalName"></h2>
 
             <div class="details">
-                <div class="detail-row">
-                    <span>Cena:</span>
-                    <strong id="modalPrice"></strong>
-                </div>
-
-                <div class="detail-row">
-                    <span>Laczna ilosc kupien:</span>
-                    <strong id="modalPurchased"></strong>
-                </div>
-
-                <div class="detail-row">
-                    <span>Podarowane przez:</span>
-                    <strong id="modalGifted"></strong>
-                </div>
-
-                <div class="detail-row">
-                    <span>Kategoria:</span>
-                    <strong id="modalCategory"></strong>
-                </div>
+                <div class="detail-row"><span>Cena:</span><strong id="modalPrice"></strong></div>
+                <div class="detail-row"><span>Laczna ilosc kupien:</span><strong id="modalPurchased"></strong></div>
+                <div class="detail-row"><span>Podarowane przez:</span><strong id="modalGifted"></strong></div>
+                <div class="detail-row"><span>Kategoria:</span><strong id="modalCategory"></strong></div>
             </div>
         </div>
     </div>
