@@ -467,3 +467,69 @@ footer span {
         height: 100px;
     }
 }
+
+
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-box input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.filter-button {
+    background: #7136a0;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.filter-button:hover {
+    background: #914acb;
+}
+
+.filter-panel {
+    margin-top: 10px;
+    padding: 15px;
+    background: #21172d;
+    border: 1px solid #7136a0;
+    border-radius: 10px;
+}
+
+.filter-panel[hidden] {
+    display: none;
+}
+
+.filter-panel label {
+    display: block;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.filter-panel select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 7px;
+    background: #17101f;
+    color: white;
+    border: 1px solid #7136a0;
+}
+
+@media (max-width: 500px) {
+    .filter-button {
+        padding: 12px;
+    }
+}
